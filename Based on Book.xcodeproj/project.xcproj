@@ -11,6 +11,7 @@
     ],
   },
   "files": [
+    { "kind": "folder", "path": "Font Poppins", "target-membership": [ "Based on Book" ] },
     {
       "kind": "folder",
       "path": "Based on Book",
