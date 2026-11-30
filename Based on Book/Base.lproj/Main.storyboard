@@ -5,7 +5,6 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
@@ -18,6 +17,9 @@
         <array key="Poppins-Regular.ttf">
             <string>Poppins-Regular</string>
         </array>
+        <array key="Poppins-SemiBold.ttf">
+            <string>Poppins-SemiBold</string>
+        </array>
     </customFonts>
     <scenes>
         <!--LoginVC-->
@@ -28,71 +30,102 @@
                         <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Log in" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9Hu-hI-AVP">
-                                <rect key="frame" x="154" y="132" width="84" height="40"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Log in" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MOQ-vJ-plg">
+                                <rect key="frame" x="159" y="132" width="84" height="40"/>
+                                <color key="tintColor" name="BG White"/>
                                 <fontDescription key="fontDescription" name="Poppins-Bold" family="Poppins" pointSize="28"/>
-                                <color key="textColor" systemColor="systemGroupedBackgroundColor"/>
+                                <color key="textColor" name="BG White"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Username" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="g7T-DB-2Qw">
-                                <rect key="frame" x="42" y="195" width="94" height="26"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Username" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LZG-AD-dJk">
+                                <rect key="frame" x="47" y="195" width="94" height="26"/>
+                                <color key="tintColor" name="BG White"/>
                                 <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="18"/>
-                                <color key="textColor" systemColor="systemGroupedBackgroundColor"/>
+                                <color key="textColor" name="BG White"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Password" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UYh-yg-rEM">
-                                <rect key="frame" x="42" y="298" width="88" height="26"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Password" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bsl-yh-jZo">
+                                <rect key="frame" x="47" y="298" width="88" height="26"/>
+                                <color key="tintColor" name="BG White"/>
                                 <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="18"/>
-                                <color key="textColor" systemColor="systemGroupedBackgroundColor"/>
+                                <color key="textColor" name="BG White"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="QwU-2v-3tJ">
-                                <rect key="frame" x="42" y="228" width="308" height="34"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="lgU-hy-suZ">
+                                <rect key="frame" x="47" y="228" width="308" height="34"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="34" id="Omj-Yq-sBB"/>
+                                    <constraint firstAttribute="width" constant="308" id="g4m-o4-HmY"/>
+                                </constraints>
+                                <color key="textColor" name="Text Black"/>
                                 <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
-                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="f4r-I4-XNT">
-                                <rect key="frame" x="42" y="330" width="308" height="34"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="efK-Je-kuP">
+                                <rect key="frame" x="47" y="330" width="308" height="34"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="34" id="MpF-Or-8Un"/>
+                                    <constraint firstAttribute="width" constant="308" id="ZBw-C8-L0g"/>
+                                </constraints>
+                                <color key="textColor" name="Text Black"/>
                                 <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
-                            <button opaque="NO" contentMode="scaleAspectFit" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JAI-eS-7aM">
-                                <rect key="frame" x="307" y="390" width="43" height="41"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <color key="tintColor" systemColor="systemGroupedBackgroundColor"/>
+                            <button opaque="NO" contentMode="scaleAspectFit" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9VC-bp-SUQ">
+                                <rect key="frame" x="315" y="390.33333333333331" width="40" height="39.333333333333314"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="40" id="QPE-eT-d5k"/>
+                                    <constraint firstAttribute="height" constant="40" id="xDO-pQ-sdY"/>
+                                </constraints>
+                                <color key="tintColor" name="BG White"/>
                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                 <state key="normal" title="" backgroundImage="arrow.forward.circle" catalog="system">
                                     <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </state>
                                 <connections>
-                                    <action selector="loginTapped:" destination="GpG-yr-dWf" eventType="touchUpInside" id="hxA-3Y-KxA"/>
+                                    <action selector="loginTapped:" destination="GpG-yr-dWf" eventType="touchUpInside" id="9JF-I5-RNQ"/>
                                 </connections>
                             </button>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="Happi BoB" translatesAutoresizingMaskIntoConstraints="NO" id="dXT-oS-doj">
-                                <rect key="frame" x="-22" y="542" width="310" height="294"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Happi BoB" translatesAutoresizingMaskIntoConstraints="NO" id="6nr-Rg-CyP">
+                                <rect key="frame" x="-19" y="546" width="310" height="294"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="294" id="bsI-Lk-ckb"/>
+                                    <constraint firstAttribute="width" secondItem="6nr-Rg-CyP" secondAttribute="height" multiplier="155:147" id="hB0-eX-gjL"/>
+                                </constraints>
                             </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Don't have an account ?" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AUU-GL-NZd">
-                                <rect key="frame" x="111" y="479" width="171" height="20"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Don't have an account ?" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lt1-2F-90M">
+                                <rect key="frame" x="115.66666666666669" y="478" width="171" height="20"/>
                                 <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="14"/>
-                                <color key="textColor" systemColor="systemYellowColor"/>
+                                <color key="textColor" name="Text Yellow"/>
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="zQL-Dg-1cG"/>
-                        <color key="backgroundColor" name="Soft Blue"/>
+                        <color key="backgroundColor" name="BG Soft Blue"/>
+                        <constraints>
+                            <constraint firstItem="9VC-bp-SUQ" firstAttribute="trailing" secondItem="efK-Je-kuP" secondAttribute="trailing" id="0Nm-BN-1LO"/>
+                            <constraint firstItem="LZG-AD-dJk" firstAttribute="top" secondItem="MOQ-vJ-plg" secondAttribute="bottom" constant="23" id="2OW-46-ddO"/>
+                            <constraint firstItem="6nr-Rg-CyP" firstAttribute="leading" secondItem="CwA-F6-Gcg" secondAttribute="leading" constant="-19" id="3MT-Xx-c2d"/>
+                            <constraint firstItem="efK-Je-kuP" firstAttribute="centerX" secondItem="CwA-F6-Gcg" secondAttribute="centerX" id="6h6-yg-Q18"/>
+                            <constraint firstItem="efK-Je-kuP" firstAttribute="top" secondItem="Bsl-yh-jZo" secondAttribute="bottom" constant="6" id="AQ2-it-NjY"/>
+                            <constraint firstItem="lgU-hy-suZ" firstAttribute="centerX" secondItem="CwA-F6-Gcg" secondAttribute="centerX" id="HwZ-cy-vQu"/>
+                            <constraint firstItem="MOQ-vJ-plg" firstAttribute="centerX" secondItem="CwA-F6-Gcg" secondAttribute="centerX" id="T6x-lH-bE7"/>
+                            <constraint firstItem="9VC-bp-SUQ" firstAttribute="top" secondItem="efK-Je-kuP" secondAttribute="bottom" constant="26" id="Z9R-j2-IH5"/>
+                            <constraint firstItem="MOQ-vJ-plg" firstAttribute="top" secondItem="zQL-Dg-1cG" secondAttribute="top" constant="16" id="ZdC-3J-I1o"/>
+                            <constraint firstItem="Lt1-2F-90M" firstAttribute="top" secondItem="9VC-bp-SUQ" secondAttribute="bottom" constant="48" id="cew-mD-DUP"/>
+                            <constraint firstItem="lgU-hy-suZ" firstAttribute="top" secondItem="LZG-AD-dJk" secondAttribute="bottom" constant="7" id="eQD-89-Gi0"/>
+                            <constraint firstItem="Lt1-2F-90M" firstAttribute="centerX" secondItem="CwA-F6-Gcg" secondAttribute="centerX" id="g4Z-vf-u8l"/>
+                            <constraint firstItem="LZG-AD-dJk" firstAttribute="leading" secondItem="lgU-hy-suZ" secondAttribute="leading" id="kTT-po-thE"/>
+                            <constraint firstItem="Bsl-yh-jZo" firstAttribute="top" secondItem="lgU-hy-suZ" secondAttribute="bottom" constant="36" id="qAG-1k-RFM"/>
+                            <constraint firstItem="6nr-Rg-CyP" firstAttribute="bottom" secondItem="zQL-Dg-1cG" secondAttribute="bottom" id="tSP-HB-br6"/>
+                            <constraint firstItem="Bsl-yh-jZo" firstAttribute="leading" secondItem="efK-Je-kuP" secondAttribute="leading" id="wq4-WH-Rst"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="pBV-KA-mxk"/>
                     <connections>
-                        <outlet property="passwordTextField" destination="f4r-I4-XNT" id="xdu-Np-xTA"/>
-                        <outlet property="signUpLabel" destination="AUU-GL-NZd" id="iiI-OE-02G"/>
-                        <outlet property="usernameTextField" destination="QwU-2v-3tJ" id="NfH-Uu-zmr"/>
+                        <outlet property="passwordTextField" destination="efK-Je-kuP" id="RX1-3Q-D6H"/>
+                        <outlet property="signUpLabel" destination="Lt1-2F-90M" id="Fhc-ZE-Cq3"/>
+                        <outlet property="usernameTextField" destination="lgU-hy-suZ" id="PGf-dQ-Kag"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="FC5-lk-loI" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -122,8 +155,74 @@
                     <view key="view" contentMode="scaleToFill" id="5WK-lo-Hfu">
                         <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Hello," textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="h3V-QP-nkU">
+                                <rect key="frame" x="34" y="122.33333333333337" width="66" height="34"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="24"/>
+                                <color key="textColor" name="BG Soft Blue"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Username" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="XNC-nG-pdn">
+                                <rect key="frame" x="107" y="122.33333333333337" width="251" height="34"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="24"/>
+                                <color key="textColor" name="Text Black"/>
+                                <color key="highlightedColor" red="0.20784313730000001" green="0.20784313730000001" blue="0.20784313730000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                            </label>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="veM-xY-Bl4">
+                                <rect key="frame" x="34" y="277.33333333333337" width="145" height="218.00000000000011"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aGP-C1-jJX">
+                                <rect key="frame" x="213" y="277.33333333333337" width="145" height="218.00000000000011"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Trending ⏤ 🔆" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" showsExpansionTextWhenTruncated="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PZp-aC-saa">
+                                <rect key="frame" x="35" y="239.33333333333337" width="134" height="26"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="18"/>
+                                <color key="textColor" name="Text Black"/>
+                                <color key="highlightedColor" red="0.20784313730000001" green="0.20784313730000001" blue="0.20784313730000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xYI-kD-8CG">
+                                <rect key="frame" x="329" y="74.333333333333371" width="40" height="40"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" backgroundImage="person.crop.circle" catalog="system"/>
+                            </button>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="kvw-FS-O3A">
+                                <rect key="frame" x="35" y="168.33333333333337" width="325" height="34"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MYC-Xi-VcY">
+                                <rect key="frame" x="36" y="574.33333333333348" width="145" height="218"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SBF-lr-ekn">
+                                <rect key="frame" x="215" y="574.33333333333348" width="145" height="218"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="6ZG-7d-TfG">
+                                <rect key="frame" x="36" y="827.33333333333348" width="145" height="218"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ary-Wo-bsm">
+                                <rect key="frame" x="215" y="827.33333333333348" width="145" height="218"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="For you ⏤ 🩵" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" showsExpansionTextWhenTruncated="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yKg-s2-7Sd">
+                                <rect key="frame" x="36" y="537.33333333333348" width="119" height="26"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="18"/>
+                                <color key="textColor" name="Text Black"/>
+                                <color key="highlightedColor" red="0.20784313730000001" green="0.20784313730000001" blue="0.20784313730000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                            </label>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="ZUD-pZ-CsZ"/>
-                        <color key="backgroundColor" name="Yellow"/>
+                        <color key="backgroundColor" name="BG White"/>
                     </view>
                     <navigationItem key="navigationItem" id="pVt-AZ-6YU"/>
                 </viewController>
@@ -139,62 +238,85 @@
                         <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Sign up" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ece-zH-CXi">
-                                <rect key="frame" x="142" y="132" width="108" height="40"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Happi BoB" translatesAutoresizingMaskIntoConstraints="NO" id="WNh-KM-nin">
+                                <rect key="frame" x="-19" y="546" width="310" height="294"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="WNh-KM-nin" secondAttribute="height" multiplier="155:147" id="fc1-mM-Lv1"/>
+                                    <constraint firstAttribute="height" constant="294" id="kXM-Go-BJe"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sign up" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wGB-IR-e4M">
+                                <rect key="frame" x="147" y="132" width="108" height="40"/>
                                 <fontDescription key="fontDescription" name="Poppins-Bold" family="Poppins" pointSize="28"/>
-                                <color key="textColor" systemColor="systemGroupedBackgroundColor"/>
+                                <color key="textColor" name="BG White"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Username" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VeS-kr-nUz">
-                                <rect key="frame" x="42" y="195" width="94" height="26"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Username" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="U2A-mx-vUs">
+                                <rect key="frame" x="47" y="195" width="94" height="26"/>
                                 <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="18"/>
-                                <color key="textColor" systemColor="systemGroupedBackgroundColor"/>
+                                <color key="textColor" name="BG White"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Password" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qEz-wc-UxC">
-                                <rect key="frame" x="42" y="298" width="88" height="26"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Password" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qV5-7r-hoN">
+                                <rect key="frame" x="47" y="298" width="88" height="26"/>
                                 <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="18"/>
-                                <color key="textColor" systemColor="systemGroupedBackgroundColor"/>
+                                <color key="textColor" name="BG White"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Q0u-TX-bA1">
-                                <rect key="frame" x="42" y="228" width="308" height="34"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Ewx-zP-gJs">
+                                <rect key="frame" x="47" y="228" width="308" height="34"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="34" id="dzV-7W-vvh"/>
+                                    <constraint firstAttribute="width" constant="308" id="lZ0-AM-5qT"/>
+                                </constraints>
+                                <color key="textColor" name="Text Black"/>
                                 <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
-                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Zgo-F7-IOO">
-                                <rect key="frame" x="42" y="330" width="308" height="34"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="kx6-tW-8JI">
+                                <rect key="frame" x="47" y="330" width="308" height="34"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="308" id="JNa-Dc-15Z"/>
+                                    <constraint firstAttribute="height" constant="34" id="tqd-oH-jKd"/>
+                                </constraints>
+                                <color key="textColor" name="Text Black"/>
                                 <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
-                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YOJ-IZ-OcI">
-                                <rect key="frame" x="152" y="394" width="89" height="37"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <color key="tintColor" systemColor="systemBlueColor"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YUQ-wz-Lg1">
+                                <rect key="frame" x="156.66666666666666" y="394" width="89" height="37"/>
+                                <color key="tintColor" name="Button Blue"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Register">
                                     <fontDescription key="titleFontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
                                 </buttonConfiguration>
                                 <connections>
-                                    <action selector="registerTapped:" destination="et6-lq-hFv" eventType="touchUpInside" id="7da-C7-MDJ"/>
+                                    <action selector="registerTapped:" destination="et6-lq-hFv" eventType="touchUpInside" id="B22-UG-6ZU"/>
                                 </connections>
                             </button>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="Happi BoB" translatesAutoresizingMaskIntoConstraints="NO" id="6zK-F7-j9R">
-                                <rect key="frame" x="-28" y="542" width="310" height="294"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="qI3-6S-C8E"/>
-                        <color key="backgroundColor" name="Blue"/>
+                        <color key="backgroundColor" name="BG Dark Blue"/>
+                        <constraints>
+                            <constraint firstItem="WNh-KM-nin" firstAttribute="bottom" secondItem="qI3-6S-C8E" secondAttribute="bottom" id="0gY-eV-8m6"/>
+                            <constraint firstItem="WNh-KM-nin" firstAttribute="leading" secondItem="hnW-mb-83A" secondAttribute="leading" constant="-19" id="18C-2L-9px"/>
+                            <constraint firstItem="kx6-tW-8JI" firstAttribute="top" secondItem="qV5-7r-hoN" secondAttribute="bottom" constant="6" id="5ts-Zs-Usi"/>
+                            <constraint firstItem="U2A-mx-vUs" firstAttribute="leading" secondItem="Ewx-zP-gJs" secondAttribute="leading" id="BPu-FR-nSo"/>
+                            <constraint firstItem="Ewx-zP-gJs" firstAttribute="centerX" secondItem="hnW-mb-83A" secondAttribute="centerX" id="Dm3-m4-PqM"/>
+                            <constraint firstItem="wGB-IR-e4M" firstAttribute="top" secondItem="qI3-6S-C8E" secondAttribute="top" constant="70" id="Gx5-xY-Er8"/>
+                            <constraint firstItem="YUQ-wz-Lg1" firstAttribute="centerX" secondItem="hnW-mb-83A" secondAttribute="centerX" id="JVJ-aW-b71"/>
+                            <constraint firstItem="Ewx-zP-gJs" firstAttribute="top" secondItem="U2A-mx-vUs" secondAttribute="bottom" constant="7" id="Mhb-Hy-l0X"/>
+                            <constraint firstItem="wGB-IR-e4M" firstAttribute="centerX" secondItem="hnW-mb-83A" secondAttribute="centerX" id="Pea-vJ-MBz"/>
+                            <constraint firstItem="U2A-mx-vUs" firstAttribute="top" secondItem="wGB-IR-e4M" secondAttribute="bottom" constant="23" id="mSP-8Y-OdN"/>
+                            <constraint firstItem="qV5-7r-hoN" firstAttribute="top" secondItem="Ewx-zP-gJs" secondAttribute="bottom" constant="36" id="qC9-lh-N8b"/>
+                            <constraint firstItem="qV5-7r-hoN" firstAttribute="leading" secondItem="kx6-tW-8JI" secondAttribute="leading" id="sIC-Su-JGQ"/>
+                            <constraint firstItem="kx6-tW-8JI" firstAttribute="centerX" secondItem="hnW-mb-83A" secondAttribute="centerX" id="sVC-bL-Gb7"/>
+                            <constraint firstItem="YUQ-wz-Lg1" firstAttribute="top" secondItem="kx6-tW-8JI" secondAttribute="bottom" constant="30" id="wJS-H7-XPg"/>
+                        </constraints>
                     </view>
                     <connections>
-                        <outlet property="passwordTextField" destination="Zgo-F7-IOO" id="ASZ-Q8-bv3"/>
-                        <outlet property="usernameTextField" destination="Q0u-TX-bA1" id="fJ3-7w-fzW"/>
+                        <outlet property="passwordTextField" destination="kx6-tW-8JI" id="j0r-0v-PL1"/>
+                        <outlet property="usernameTextField" destination="Ewx-zP-gJs" id="p63-uF-bSD"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="zWv-Va-hCp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -222,23 +344,24 @@
     <resources>
         <image name="Happi BoB" width="1024" height="1024"/>
         <image name="arrow.forward.circle" catalog="system" width="128" height="128"/>
-        <namedColor name="Blue">
+        <image name="person.crop.circle" catalog="system" width="128" height="128"/>
+        <namedColor name="BG Dark Blue">
             <color red="0.10980392156862745" green="0.20784313725490197" blue="0.46666666666666667" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <namedColor name="Soft Blue">
+        <namedColor name="BG Soft Blue">
             <color red="0.38823529411764707" green="0.51764705882352946" blue="0.85882352941176465" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <namedColor name="Yellow">
+        <namedColor name="BG White">
+            <color red="0.94900000095367432" green="0.94900000095367432" blue="0.96899998188018799" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Button Blue">
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Text Black">
+            <color red="0.20784313725490197" green="0.20784313725490197" blue="0.20784313725490197" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Text Yellow">
             <color red="1" green="0.80000000000000004" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <systemColor name="systemBlueColor">
-            <color red="0.0" green="0.53333333329999999" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
-        <systemColor name="systemGroupedBackgroundColor">
-            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
-        <systemColor name="systemYellowColor">
-            <color red="1" green="0.80000000000000004" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
     </resources>
 </document>
