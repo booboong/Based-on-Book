@@ -3,6 +3,7 @@
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -15,13 +16,21 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="BoB Transparent" translatesAutoresizingMaskIntoConstraints="NO" id="Ai6-k0-LZg">
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BoB Transparent" translatesAutoresizingMaskIntoConstraints="NO" id="Ai6-k0-LZg">
                                 <rect key="frame" x="73" y="290" width="247" height="247"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="247" id="UE2-bS-JyB"/>
+                                    <constraint firstAttribute="width" secondItem="Ai6-k0-LZg" secondAttribute="height" multiplier="1:1" id="z8d-zc-S9a"/>
+                                </constraints>
                             </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
-                        <color key="backgroundColor" red="0.094117647058823528" green="0.22352941176470587" blue="0.56470588235294117" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" name="BG Launch"/>
+                        <constraints>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="Ai6-k0-LZg" secondAttribute="bottom" constant="281" id="Qol-4Y-Yba"/>
+                            <constraint firstItem="Ai6-k0-LZg" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="231" id="eRp-hh-GaK"/>
+                            <constraint firstItem="Ai6-k0-LZg" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="eTF-7d-O4g"/>
+                        </constraints>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -31,5 +40,8 @@
     </scenes>
     <resources>
         <image name="BoB Transparent" width="1024" height="1024"/>
+        <namedColor name="BG Launch">
+            <color red="0.094117647058823528" green="0.22352941176470589" blue="0.56470588235294117" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
     </resources>
 </document>
