@@ -9,21 +9,50 @@ import UIKit
 
 class SignupVC: UIViewController {
 
+    @IBOutlet weak var usernameTextField: UITextField!
+    @IBOutlet weak var passwordTextField: UITextField!
+
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        passwordTextField.isSecureTextEntry = true
     }
-    
 
-    /*
-    // MARK: - Navigation
+    @IBAction func registerTapped(_ sender: UIButton) {
+        let username = (usernameTextField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let password = passwordTextField.text ?? ""
 
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+        guard !username.isEmpty, !password.isEmpty else {
+            showAlert(title: "กรอกข้อมูลไม่ครบ", message: "กรุณากรอก Username และ Password ให้ครบถ้วน")
+            return
+        }
+
+        let created = DatabaseManager.shared.signUp(username: username, password: password)
+        if created, let userId = DatabaseManager.shared.login(username: username, password: password) {
+            UserDefaults.standard.set(userId, forKey: "currentUserId")
+            let alert = UIAlertController(
+                title: "สมัครสมาชิกสำเร็จ",
+                message: "สร้างบัญชีเรียบร้อยแล้ว",
+                preferredStyle: .alert
+            )
+            alert.addAction(UIAlertAction(title: "ตกลง", style: .default) { [weak self] _ in
+                self?.goToMainScreen()
+            })
+            present(alert, animated: true)
+        } else {
+            showAlert(title: "สมัครสมาชิกไม่สำเร็จ", message: "ไม่สามารถสร้างบัญชีได้ อาจมีชื่อผู้ใช้นี้แล้ว")
+        }
     }
-    */
 
+    private func goToMainScreen() {
+            if let mainVC = storyboard?.instantiateViewController(withIdentifier: "MainVC") {
+                mainVC.modalPresentationStyle = .fullScreen
+                present(mainVC, animated: true)
+            }
+        }
+
+    private func showAlert(title: String, message: String) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "ตกลง", style: .default))
+        present(alert, animated: true)
+    }
 }

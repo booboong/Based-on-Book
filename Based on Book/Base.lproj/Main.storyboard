@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_12" orientation="portrait" appearance="light"/>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="DDk-Wa-jfH">
+    <device id="retina6_3" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
@@ -20,12 +20,12 @@
         </array>
     </customFonts>
     <scenes>
-        <!--View Controller-->
+        <!--LoginVC-->
         <scene sceneID="sab-Pu-pcn">
             <objects>
-                <viewController id="GpG-yr-dWf" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="LoginVC" id="GpG-yr-dWf" customClass="LoginVC" customModule="Based_on_Book" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="CwA-F6-Gcg">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Log in" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9Hu-hI-AVP">
@@ -69,6 +69,9 @@
                                 <state key="normal" title="" backgroundImage="arrow.forward.circle" catalog="system">
                                     <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </state>
+                                <connections>
+                                    <action selector="loginTapped:" destination="GpG-yr-dWf" eventType="touchUpInside" id="hxA-3Y-KxA"/>
+                                </connections>
                             </button>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="Happi BoB" translatesAutoresizingMaskIntoConstraints="NO" id="dXT-oS-doj">
                                 <rect key="frame" x="-22" y="542" width="310" height="294"/>
@@ -85,17 +88,55 @@
                         <viewLayoutGuide key="safeArea" id="zQL-Dg-1cG"/>
                         <color key="backgroundColor" name="Soft Blue"/>
                     </view>
+                    <navigationItem key="navigationItem" id="pBV-KA-mxk"/>
+                    <connections>
+                        <outlet property="passwordTextField" destination="f4r-I4-XNT" id="xdu-Np-xTA"/>
+                        <outlet property="signUpLabel" destination="AUU-GL-NZd" id="iiI-OE-02G"/>
+                        <outlet property="usernameTextField" destination="QwU-2v-3tJ" id="NfH-Uu-zmr"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="FC5-lk-loI" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-770.2290076335878" y="-68.309859154929583"/>
         </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="HeX-Dn-JKb">
+            <objects>
+                <navigationController storyboardIdentifier="MainVC" id="H62-Zg-FPf" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="S9V-8M-mV2">
+                        <rect key="frame" x="0.0" y="62" width="402" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="LTN-bb-U6X" kind="relationship" relationship="rootViewController" id="SJp-Ad-Ec6"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="L3u-oi-QWi" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1622" y="695"/>
+        </scene>
         <!--View Controller-->
+        <scene sceneID="XwL-Gc-dQx">
+            <objects>
+                <viewController id="LTN-bb-U6X" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5WK-lo-Hfu">
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="ZUD-pZ-CsZ"/>
+                        <color key="backgroundColor" name="Yellow"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="pVt-AZ-6YU"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="F1J-DJ-z7j" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-772" y="695"/>
+        </scene>
+        <!--SignupVC-->
         <scene sceneID="I5o-OF-qhc">
             <objects>
-                <viewController id="et6-lq-hFv" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="SignupVC" id="et6-lq-hFv" customClass="SignupVC" customModule="Based_on_Book" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="hnW-mb-83A">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Sign up" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ece-zH-CXi">
@@ -139,6 +180,9 @@
                                 <buttonConfiguration key="configuration" style="filled" title="Register">
                                     <fontDescription key="titleFontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
                                 </buttonConfiguration>
+                                <connections>
+                                    <action selector="registerTapped:" destination="et6-lq-hFv" eventType="touchUpInside" id="7da-C7-MDJ"/>
+                                </connections>
                             </button>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="Happi BoB" translatesAutoresizingMaskIntoConstraints="NO" id="6zK-F7-j9R">
                                 <rect key="frame" x="-28" y="542" width="310" height="294"/>
@@ -148,10 +192,31 @@
                         <viewLayoutGuide key="safeArea" id="qI3-6S-C8E"/>
                         <color key="backgroundColor" name="Blue"/>
                     </view>
+                    <connections>
+                        <outlet property="passwordTextField" destination="Zgo-F7-IOO" id="ASZ-Q8-bv3"/>
+                        <outlet property="usernameTextField" destination="Q0u-TX-bA1" id="fJ3-7w-fzW"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="zWv-Va-hCp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="62" y="-68"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="RoB-1s-4Mu">
+            <objects>
+                <navigationController id="DDk-Wa-jfH" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="ANK-Os-TNz"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="GTa-rh-QuM">
+                        <rect key="frame" x="0.0" y="62" width="402" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="GpG-yr-dWf" kind="relationship" relationship="rootViewController" id="khD-yT-Xhg"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dLh-xZ-NmM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1621" y="-69"/>
         </scene>
     </scenes>
     <resources>
@@ -162,6 +227,9 @@
         </namedColor>
         <namedColor name="Soft Blue">
             <color red="0.38823529411764707" green="0.51764705882352946" blue="0.85882352941176465" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Yellow">
+            <color red="1" green="0.80000000000000004" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="systemBlueColor">
             <color red="0.0" green="0.53333333329999999" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

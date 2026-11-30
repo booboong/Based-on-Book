@@ -11,6 +11,7 @@
     ],
   },
   "files": [
+    { "path": "BoB.sqlite", "target-membership": [ "Based on Book/resources" ] },
     { "kind": "folder", "path": "Font Poppins", "target-membership": [ "Based on Book" ] },
     {
       "kind": "folder",
@@ -30,6 +31,12 @@
     { "kind": "folder", "path": "Based on BookTests", "target-membership": [ "Based on BookTests" ] },
     { "kind": "folder", "path": "Based on BookUITests", "target-membership": [ "Based on BookUITests" ] },
     {
+      "kind": "group",
+      "name": "Frameworks",
+      "children": [
+        { "path": "<SDK>/usr/lib/libsqlite3.tbd", "target-membership": [ "Based on Book/frameworks" ] },
+      ],
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
