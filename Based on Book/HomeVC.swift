@@ -9,6 +9,9 @@ import UIKit
 
 class HomeVC: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate {
 
+// 📌 ยังไม่ได้ทำ userdefault
+
+    @IBOutlet weak var greetingLabel: UILabel!
     @IBOutlet weak var trendingCollectionView: UICollectionView!
     @IBOutlet weak var forYouCollectionView: UICollectionView!
     

@@ -261,6 +261,7 @@
                     <navigationItem key="navigationItem" id="pVt-AZ-6YU"/>
                     <connections>
                         <outlet property="forYouCollectionView" destination="rSr-gH-w9C" id="Odb-Zf-xEt"/>
+                        <outlet property="greetingLabel" destination="vm2-EZ-HeK" id="IUr-ma-tZ0"/>
                         <outlet property="trendingCollectionView" destination="KIt-zp-YWa" id="5GU-r3-YIJ"/>
                     </connections>
                 </viewController>
