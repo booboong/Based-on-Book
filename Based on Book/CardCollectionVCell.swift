@@ -9,6 +9,9 @@ import UIKit
 
 class CardCollectionVCell: UICollectionViewCell {
 
+    @IBOutlet weak var coverImageView: UIImageView!
+    @IBOutlet weak var titleLabel: UILabel!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
