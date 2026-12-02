@@ -11,6 +11,9 @@
         <array key="Poppins-Bold.ttf">
             <string>Poppins-Bold</string>
         </array>
+        <array key="Poppins-Light.ttf">
+            <string>Poppins-Light</string>
+        </array>
         <array key="Poppins-Medium.ttf">
             <string>Poppins-Medium</string>
         </array>
@@ -432,23 +435,102 @@
             </objects>
             <point key="canvasLocation" x="3316" y="695"/>
         </scene>
-        <!--Table View Controller-->
+        <!--Media ListTVC-->
         <scene sceneID="fvT-dG-awh">
             <objects>
-                <tableViewController storyboardIdentifier="MediaListVC" id="acV-zw-hYC" sceneMemberID="viewController">
+                <tableViewController storyboardIdentifier="MediaListTVC" id="acV-zw-hYC" customClass="MediaListTVC" customModule="Based_on_Book" customModuleProvider="target" sceneMemberID="viewController">
                     <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="pAG-8g-kax">
                         <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" name="BG White"/>
+                        <view key="tableHeaderView" contentMode="scaleToFill" id="fgj-ah-PPN">
+                            <rect key="frame" x="0.0" y="0.0" width="402" height="154"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Synopsis" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5c0-eW-Uuo">
+                                    <rect key="frame" x="24" y="16" width="354" height="122"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                            <color key="backgroundColor" name="BG White"/>
+                            <constraints>
+                                <constraint firstItem="5c0-eW-Uuo" firstAttribute="leading" secondItem="fgj-ah-PPN" secondAttribute="leading" constant="24" id="1oE-u5-SkA"/>
+                                <constraint firstAttribute="bottom" secondItem="5c0-eW-Uuo" secondAttribute="bottom" constant="16" id="ThI-ep-Nbo"/>
+                                <constraint firstItem="5c0-eW-Uuo" firstAttribute="top" secondItem="fgj-ah-PPN" secondAttribute="top" constant="16" id="V2b-4d-jGO"/>
+                                <constraint firstAttribute="trailing" secondItem="5c0-eW-Uuo" secondAttribute="trailing" constant="24" id="wAZ-PY-D31"/>
+                            </constraints>
+                        </view>
                         <prototypes>
-                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="Lqn-FL-FMv">
-                                <rect key="frame" x="0.0" y="50" width="402" height="55"/>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="mediacell" rowHeight="170" id="Lqn-FL-FMv" customClass="MediaListTVCell" customModule="Based_on_Book" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="204" width="402" height="170"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Lqn-FL-FMv" id="sFF-nV-Wrc">
-                                    <rect key="frame" x="0.0" y="0.0" width="402" height="55"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="371.66666666666669" height="170"/>
                                     <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Dune_1_book_cov" translatesAutoresizingMaskIntoConstraints="NO" id="ntL-k5-L2p">
+                                            <rect key="frame" x="44" y="10" width="100" height="150"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="150" id="eMT-jv-v4a"/>
+                                                <constraint firstAttribute="width" constant="100" id="vnd-Og-SGW"/>
+                                            </constraints>
+                                        </imageView>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="2" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3eB-26-5Wi">
+                                            <rect key="frame" x="16" y="5" width="17" height="23"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="17" id="aGR-xS-6PD"/>
+                                            </constraints>
+                                            <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="14"/>
+                                            <color key="textColor" name="Text Black"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="The Chronicles of Narnia: The Lion, the Witch and the Wardrobe" lineBreakMode="tailTruncation" numberOfLines="4" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qgy-wv-I3G">
+                                            <rect key="frame" x="159" y="15" width="179.66666666666663" height="95.333333333333329"/>
+                                            <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="17"/>
+                                            <color key="textColor" name="Text Black"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="2027 ⎻ ★ 9.3/10" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8js-Rz-hm9">
+                                            <rect key="frame" x="159" y="109.66666666666667" width="179.66666666666663" height="22.666666666666671"/>
+                                            <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
+                                            <color key="textColor" name="Text Black"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="🕑 2h 9m" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zXa-Aj-RS5">
+                                            <rect key="frame" x="159" y="132.33333333333334" width="179.66666666666663" height="22.666666666666657"/>
+                                            <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
+                                            <color key="textColor" name="Text Black"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
                                     <color key="backgroundColor" name="BG White"/>
+                                    <constraints>
+                                        <constraint firstItem="qgy-wv-I3G" firstAttribute="leading" secondItem="ntL-k5-L2p" secondAttribute="trailing" constant="15" id="2Wi-mu-uZ2"/>
+                                        <constraint firstItem="ntL-k5-L2p" firstAttribute="leading" secondItem="3eB-26-5Wi" secondAttribute="trailing" constant="11" id="4vz-sg-wS3"/>
+                                        <constraint firstAttribute="trailingMargin" secondItem="zXa-Aj-RS5" secondAttribute="trailing" constant="25" id="ClG-fM-LD6"/>
+                                        <constraint firstAttribute="bottom" secondItem="3eB-26-5Wi" secondAttribute="bottom" constant="142" id="GAi-eo-Ate"/>
+                                        <constraint firstItem="qgy-wv-I3G" firstAttribute="top" secondItem="sFF-nV-Wrc" secondAttribute="topMargin" id="R0G-7d-UJo"/>
+                                        <constraint firstItem="zXa-Aj-RS5" firstAttribute="leading" secondItem="ntL-k5-L2p" secondAttribute="trailing" constant="15" id="TGN-Kh-TmI"/>
+                                        <constraint firstItem="zXa-Aj-RS5" firstAttribute="top" secondItem="8js-Rz-hm9" secondAttribute="bottom" id="VVY-eX-bFb"/>
+                                        <constraint firstItem="ntL-k5-L2p" firstAttribute="centerY" secondItem="sFF-nV-Wrc" secondAttribute="centerY" id="X37-zu-yOE"/>
+                                        <constraint firstItem="zXa-Aj-RS5" firstAttribute="bottom" secondItem="sFF-nV-Wrc" secondAttribute="bottomMargin" id="YRM-58-OdW"/>
+                                        <constraint firstItem="8js-Rz-hm9" firstAttribute="leading" secondItem="ntL-k5-L2p" secondAttribute="trailing" constant="15" id="gwe-Ut-RHw"/>
+                                        <constraint firstItem="3eB-26-5Wi" firstAttribute="leading" secondItem="sFF-nV-Wrc" secondAttribute="leading" constant="16" id="laC-Tg-9Ne"/>
+                                        <constraint firstAttribute="trailingMargin" secondItem="qgy-wv-I3G" secondAttribute="trailing" constant="25" id="qde-d5-yvU"/>
+                                        <constraint firstAttribute="trailingMargin" secondItem="8js-Rz-hm9" secondAttribute="trailing" constant="25" id="xuu-Gx-ndz"/>
+                                        <constraint firstItem="3eB-26-5Wi" firstAttribute="top" secondItem="sFF-nV-Wrc" secondAttribute="top" constant="5" id="zrA-gI-bLC"/>
+                                    </constraints>
                                 </tableViewCellContentView>
+                                <color key="backgroundColor" name="BG White"/>
+                                <connections>
+                                    <outlet property="coverImageView" destination="ntL-k5-L2p" id="Gfr-Dc-71h"/>
+                                    <outlet property="durationLabel" destination="zXa-Aj-RS5" id="zdV-55-F9B"/>
+                                    <outlet property="numberLabel" destination="3eB-26-5Wi" id="EfQ-QG-tcO"/>
+                                    <outlet property="titleLabel" destination="qgy-wv-I3G" id="QC7-6x-IFk"/>
+                                    <outlet property="yearRatingLabel" destination="8js-Rz-hm9" id="Z4z-rq-IxH"/>
+                                </connections>
                             </tableViewCell>
                         </prototypes>
                         <connections>
@@ -456,10 +538,13 @@
                             <outlet property="delegate" destination="acV-zw-hYC" id="eRG-jX-u5J"/>
                         </connections>
                     </tableView>
+                    <connections>
+                        <outlet property="synopsisLabel" destination="5c0-eW-Uuo" id="eZk-go-E3a"/>
+                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="uel-Qt-N3Y" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2507" y="695"/>
+            <point key="canvasLocation" x="2505.9701492537311" y="694.73684210526312"/>
         </scene>
         <!--MediaVC-->
         <scene sceneID="ucR-pv-y0i">
