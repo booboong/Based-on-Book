@@ -42,12 +42,11 @@ class HomeVC: UIViewController, UICollectionViewDataSource, UICollectionViewDele
         forYouCollectionView.dataSource = self
         forYouCollectionView.delegate = self
         
-        // ✏️ 2: เรียกฟังก์ชันดึงข้อมูลจาก DatabaseManager
-        // code เพิ่ม
+        // หา Database simulator
+        if let docsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
+            print("Documents Path:", docsURL.path)
+        }
     }
-    
-    // ✏️ 2 (ต่อ): ดึงข้อมูลผ่าน DatabaseManager.shared แล้วสั่งรีเฟรชหน้าจอ
-    // code เพิ่ม
     
     func setupGreeting() {
         let currentUserId = UserDefaults.standard.integer(forKey: "currentUserId")

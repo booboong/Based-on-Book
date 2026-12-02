@@ -391,4 +391,114 @@ class DatabaseManager {
             sqlite3_bind_int(stmt, 1, Int32(limit))
         }
     }
+    
+    // ลบบัญชีผู้ใช้และรายการโปรดทั้งหมดของ userId นั้นออกจาก SQLite
+    func deleteUser(userId: Int) -> Bool {
+        let deleteFavSql = "DELETE FROM Favorites WHERE user_id = ?;"
+        var favStmt: OpaquePointer?
+        if sqlite3_prepare_v2(db, deleteFavSql, -1, &favStmt, nil) == SQLITE_OK {
+            sqlite3_bind_int(favStmt, 1, Int32(userId))
+            sqlite3_step(favStmt)
+        }
+        sqlite3_finalize(favStmt)
+
+        let deleteUserSql = "DELETE FROM Users WHERE user_id = ?;"
+        var userStmt: OpaquePointer?
+        var success = false
+        if sqlite3_prepare_v2(db, deleteUserSql, -1, &userStmt, nil) == SQLITE_OK {
+            sqlite3_bind_int(userStmt, 1, Int32(userId))
+            if sqlite3_step(userStmt) == SQLITE_DONE {
+                success = true
+            }
+        }
+        sqlite3_finalize(userStmt)
+        return success
+    }
+    
+    // ฟังก์ชันดึงรายการ Movies สำหรับหน้า MediaListTVC
+    // ถ้าส่ง storyId มาจะดึงเฉพาะหนังที่ผูกกับเรื่องนั้น ถ้าไม่ส่ง (nil) จะดึงหนังทั้งหมดเรียงตามเรตติ้ง
+    func fetchMoviesForList(storyId: Int? = nil) -> [MediaListRow] {
+        var rows: [MediaListRow] = []
+
+        // เลือกคำสั่ง SQL ตามว่ามี storyId หรือไม่ โดยใช้ชื่อคอลัมน์ตรงกับตาราง Movies ในฐานข้อมูล
+        let sql = storyId != nil
+            ? "SELECT movie_id, title, release, rating, hour, cover FROM Movies WHERE story_id = ? ORDER BY rating DESC;"
+            : "SELECT movie_id, title, release, rating, hour, cover FROM Movies ORDER BY rating DESC;"
+
+        var stmt: OpaquePointer?
+        // เตรียมคำสั่ง SQL ก่อนรัน
+        if sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK {
+            // ผูกค่า storyId เข้ากับเครื่องหมาย ? กรณีกรองเฉพาะเรื่อง
+            if let sid = storyId {
+                sqlite3_bind_int(stmt, 1, Int32(sid))
+            }
+
+            // วนลูปอ่านข้อมูลทีละแถวจากผลลัพธ์ของ SQLite
+            while sqlite3_step(stmt) == SQLITE_ROW {
+                let id = Int(sqlite3_column_int(stmt, 0))
+                let title = String(cString: sqlite3_column_text(stmt, 1))
+                let year = String(sqlite3_column_int(stmt, 2)) // release เป็น INTEGER ในตาราง Movies
+                let ratingVal = sqlite3_column_double(stmt, 3)
+                let hourText = String(cString: sqlite3_column_text(stmt, 4)) // hour เป็น TEXT ในตาราง Movies[cite: 6]
+                let coverName = String(cString: sqlite3_column_text(stmt, 5))
+
+                // สร้าง MediaListRow แล้วเก็บลงอาเรย์ rows เพื่อส่งให้ MediaListTVC แสดงผล
+                rows.append(MediaListRow(
+                    id: id,
+                    title: title,
+                    year: year,
+                    rating: String(format: "%.1f/10", ratingVal),
+                    hour: hourText.isEmpty ? "-" : hourText,
+                    cover: coverName,
+                    isMovie: true
+                ))
+            }
+        }
+        // ปิด statement คืนหน่วยความจำให้ SQLite
+        sqlite3_finalize(stmt)
+        return rows
+    }
+    // ฟังก์ชันดึงรายการ Books สำหรับหน้า MediaListTVC
+    // ถ้าส่ง storyId มาจะดึงเฉพาะหนังสือที่ผูกกับเรื่องนั้น ถ้าไม่ส่ง (nil) จะดึงหนังสือทั้งหมดเรียงตามเรตติ้ง
+    func fetchBooksForList(storyId: Int? = nil) -> [MediaListRow] {
+        var rows: [MediaListRow] = []
+
+        // เลือกคำสั่ง SQL ตามว่ามี storyId หรือไม่ โดยใช้ชื่อคอลัมน์ตรงกับตาราง Books ในฐานข้อมูล
+        let sql = storyId != nil
+            ? "SELECT book_id, title, publish, rating, page, cover FROM Books WHERE story_id = ? ORDER BY rating DESC;"
+            : "SELECT book_id, title, publish, rating, page, cover FROM Books ORDER BY rating DESC;"
+
+        var stmt: OpaquePointer?
+        // เตรียมคำสั่ง SQL ก่อนรัน
+        if sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK {
+            // ผูกค่า storyId เข้ากับเครื่องหมาย ? กรณีกรองเฉพาะเรื่อง
+            if let sid = storyId {
+                sqlite3_bind_int(stmt, 1, Int32(sid))
+            }
+
+            // วนลูปอ่านข้อมูลทีละแถวจากผลลัพธ์ของ SQLite
+            while sqlite3_step(stmt) == SQLITE_ROW {
+                let id = Int(sqlite3_column_int(stmt, 0))
+                let title = String(cString: sqlite3_column_text(stmt, 1))
+                let year = String(sqlite3_column_int(stmt, 2)) // publish เป็น INTEGER ในตาราง Books[cite: 7]
+                let ratingVal = sqlite3_column_double(stmt, 3)
+                let pageText = String(cString: sqlite3_column_text(stmt, 4)) // page เป็น TEXT ในตาราง Books[cite: 7]
+                let coverName = String(cString: sqlite3_column_text(stmt, 5))
+
+                // สร้าง MediaListRow แล้วเก็บลงอาเรย์ rows เพื่อส่งให้ MediaListTVC แสดงผล
+                rows.append(MediaListRow(
+                    id: id,
+                    title: title,
+                    year: year,
+                    rating: String(format: "%.1f/10", ratingVal),
+                    hour: pageText.isEmpty ? "-" : "\(pageText) pages",
+                    cover: coverName,
+                    isMovie: false
+                ))
+            }
+        }
+        // ปิด statement คืนหน่วยความจำให้ SQLite
+        sqlite3_finalize(stmt)
+        return rows
+    }
 }

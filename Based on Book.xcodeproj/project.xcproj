@@ -35,6 +35,8 @@
       "kind": "group",
       "name": "Frameworks",
       "children": [
+        { "path": "<SDK>/System/Library/Frameworks/AVFoundation.framework", "target-membership": [ "Based on Book/frameworks" ] },
+        { "path": "<SDK>/System/Library/Frameworks/AVKit.framework", "target-membership": [ "Based on Book/frameworks" ] },
         { "path": "<SDK>/usr/lib/libsqlite3.tbd", "target-membership": [ "Based on Book/frameworks" ] },
       ],
     }, {

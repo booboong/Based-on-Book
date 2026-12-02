@@ -5,7 +5,6 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
@@ -168,6 +167,9 @@
                                                         <color key="tintColor" name="BG Launch"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" backgroundImage="person.crop.circle.fill" catalog="system"/>
+                                                        <connections>
+                                                            <action selector="profileTapped:" destination="LTN-bb-U6X" eventType="touchUpInside" id="1Ez-7Y-Gft"/>
+                                                        </connections>
                                                     </button>
                                                 </subviews>
                                             </stackView>
@@ -442,150 +444,19 @@
                         <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" alpha="0.5" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="Dune_1_book_cov" translatesAutoresizingMaskIntoConstraints="NO" id="9bT-Tf-BTQ">
-                                <rect key="frame" x="0.0" y="0.0" width="402" height="310"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            </imageView>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="Dune_1_book_cov" translatesAutoresizingMaskIntoConstraints="NO" id="G53-4l-JtU">
-                                <rect key="frame" x="106" y="96" width="191" height="287"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HFR-kA-FSw">
-                                <rect key="frame" x="32" y="392" width="339" height="47"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <string key="text">The Chronicles of Narnia: 
-The Lion, the Witch and the Wardrobe</string>
-                                <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="16"/>
-                                <color key="textColor" name="Text Black"/>
-                                <nil key="highlightedColor"/>
-                            </label>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Tz1-fH-b7c">
-                                <rect key="frame" x="258" y="94" width="30" height="35"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <color key="tintColor" name="Text Yellow"/>
-                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                <state key="normal" backgroundImage="bookmark.fill" catalog="system"/>
-                            </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Oak the Goat" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aLz-qb-F6m">
-                                <rect key="frame" x="109" y="441" width="185" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="14"/>
-                                <color key="textColor" name="Button Blue"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Age • Genre" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2S0-B5-LVV">
-                                <rect key="frame" x="109" y="526" width="185" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="14"/>
-                                <color key="textColor" name="Text Black"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FTv-bS-A5d">
-                                <rect key="frame" x="345" y="549" width="32" height="32"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                <state key="normal" backgroundImage="play.circle" catalog="system"/>
-                            </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Synopsis" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="J8p-08-sKm">
-                                <rect key="frame" x="26" y="555" width="185" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="16"/>
-                                <color key="textColor" name="Text Black"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Streaming" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="E1U-de-dwT">
-                                <rect key="frame" x="26" y="610" width="185" height="23"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="16"/>
-                                <color key="textColor" name="Text Black"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZW1-kr-3XL">
-                                <rect key="frame" x="31" y="641" width="118" height="48"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="ทำโปรเจคตาน" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yJH-VL-5ez">
-                                <rect key="frame" x="26" y="579" width="339" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="14"/>
-                                <color key="textColor" name="Text Black"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Publisher" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KM3-1Q-e0K">
-                                <rect key="frame" x="26" y="705" width="185" height="23"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="16"/>
-                                <color key="textColor" name="Text Black"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="ทำโปรเจคตาน" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6ke-92-G7H">
-                                <rect key="frame" x="26" y="728" width="339" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="14"/>
-                                <color key="textColor" name="Text Black"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Director" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cou-tz-y1a">
-                                <rect key="frame" x="26" y="765" width="123" height="23"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="16"/>
-                                <color key="textColor" name="Text Black"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="ทำโปรเจคตาน" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xKb-T8-dzV">
-                                <rect key="frame" x="26" y="788" width="172" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="14"/>
-                                <color key="textColor" name="Text Black"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Author" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8ZW-IF-lkg">
-                                <rect key="frame" x="206" y="765" width="123" height="23"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="16"/>
-                                <color key="textColor" name="Text Black"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="ทำโปรเจคตาน" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d74-bX-Rzw">
-                                <rect key="frame" x="206" y="788" width="172" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="14"/>
-                                <color key="textColor" name="Text Black"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Fgh-uM-im3">
-                                <rect key="frame" x="122" y="477" width="106" height="36"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <color key="tintColor" name="BG Soft Blue"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="tinted" title="★ 9.5/10" cornerStyle="capsule">
-                                    <fontDescription key="titleFontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
-                                </buttonConfiguration>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bah-ZJ-lxj">
-                                <rect key="frame" x="40" y="476" width="74" height="37"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <color key="tintColor" name="BG Soft Blue"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="tinted" title="2027" cornerStyle="capsule">
-                                    <fontDescription key="titleFontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
-                                </buttonConfiguration>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="inC-6K-YQk">
-                                <rect key="frame" x="238" y="476" width="125" height="37"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <color key="tintColor" name="BG Soft Blue"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="tinted" title="539 pages" cornerStyle="capsule">
-                                    <fontDescription key="titleFontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
-                                </buttonConfiguration>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aCU-Bg-yMu">
-                                <rect key="frame" x="305" y="318" width="30" height="35"/>
+                                <rect key="frame" x="163" y="420" width="30" height="35"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <color key="tintColor" name="Text Yellow"/>
                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                 <state key="normal" backgroundImage="bookmark" catalog="system"/>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Sq6-j3-Atx">
+                                <rect key="frame" x="210" y="420" width="30" height="35"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="tintColor" name="Text Yellow"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" backgroundImage="bookmark.fill" catalog="system"/>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="2r8-V8-43R"/>
@@ -596,22 +467,290 @@ The Lion, the Witch and the Wardrobe</string>
             </objects>
             <point key="canvasLocation" x="4150.746268656716" y="694.73684210526312"/>
         </scene>
-        <!--View Controller-->
+        <!--DetailVC-->
         <scene sceneID="Rqd-Y7-kWJ">
             <objects>
-                <viewController storyboardIdentifier="DetailVC" id="95f-In-rZx" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="DetailVC" id="95f-In-rZx" customClass="DetailVC" customModule="Based_on_Book" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="hf5-h2-Qzw">
                         <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SGG-ux-S4e">
-                                <rect key="frame" x="0.0" y="373" width="402" height="128"/>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="SGG-ux-S4e">
+                                <rect key="frame" x="0.0" y="0.0" width="402" height="840"/>
                                 <subviews>
-                                    <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="lmW-R9-GuL" userLabel="Content View">
-                                        <rect key="frame" x="0.0" y="0.0" width="402" height="128"/>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lmW-R9-GuL" userLabel="Content View">
+                                        <rect key="frame" x="0.0" y="0.0" width="402" height="1000"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GIt-g4-GgO">
+                                                <rect key="frame" x="0.0" y="0.0" width="402" height="310"/>
+                                                <color key="backgroundColor" name="Text Black"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="310" id="9vE-VX-g5T"/>
+                                                </constraints>
+                                            </view>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" alpha="0.40000000000000002" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Dune_1_book_cov" translatesAutoresizingMaskIntoConstraints="NO" id="C8y-kX-X8l">
+                                                <rect key="frame" x="0.0" y="0.0" width="402" height="310"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="310" id="EaN-iE-ynm"/>
+                                                </constraints>
+                                            </imageView>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Dune_1_book_cov" translatesAutoresizingMaskIntoConstraints="NO" id="S7o-HM-d2R">
+                                                <rect key="frame" x="105.66666666666669" y="96" width="191" height="287"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="287" id="eWd-G2-Wwn"/>
+                                                    <constraint firstAttribute="width" constant="191" id="zBb-ot-EdC"/>
+                                                </constraints>
+                                            </imageView>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PJf-k7-3SW">
+                                                <rect key="frame" x="256.66666666666669" y="94" width="30" height="35"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="30" id="7zL-ue-bEv"/>
+                                                    <constraint firstAttribute="height" constant="34.670000000000002" id="z4Z-27-q6g"/>
+                                                </constraints>
+                                                <color key="tintColor" name="Text Yellow"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal" backgroundImage="bookmark" catalog="system"/>
+                                                <connections>
+                                                    <action selector="bookmarkButton:" destination="95f-In-rZx" eventType="touchUpInside" id="QDk-fe-dss"/>
+                                                </connections>
+                                            </button>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="TIH-8k-U5F" userLabel="Title &amp; Detail">
+                                                <rect key="frame" x="40" y="393" width="322" height="147.33333333333337"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KnS-oW-7fl">
+                                                        <rect key="frame" x="10.333333333333343" y="0.0" width="301.33333333333326" height="45"/>
+                                                        <string key="text">The Chronicles of Narnia: 
+The Lion, the Witch and the Wardrobe</string>
+                                                        <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="16"/>
+                                                        <color key="textColor" name="Text Black"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZV0-Z7-3pw">
+                                                        <rect key="frame" x="94.333333333333329" y="49" width="133.33333333333337" height="33.666666666666657"/>
+                                                        <state key="normal" title="Button"/>
+                                                        <buttonConfiguration key="configuration" style="plain" title="Name Surname">
+                                                            <fontDescription key="titleFontDescription" name="Poppins-Light" family="Poppins" pointSize="14"/>
+                                                        </buttonConfiguration>
+                                                        <connections>
+                                                            <action selector="creatorButton:" destination="95f-In-rZx" eventType="touchUpInside" id="g3H-GL-tth"/>
+                                                        </connections>
+                                                    </button>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="0ln-Wy-eJs" userLabel="Year, Rating, Dura">
+                                                        <rect key="frame" x="0.66666666666665719" y="86.666666666666686" width="321" height="37"/>
+                                                        <subviews>
+                                                            <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rnn-xW-pXX">
+                                                                <rect key="frame" x="0.0" y="0.0" width="74" height="37"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="74" id="Jq7-Dk-vBv"/>
+                                                                    <constraint firstAttribute="height" constant="37" id="b2x-jE-7qC"/>
+                                                                </constraints>
+                                                                <color key="tintColor" name="BG Soft Blue"/>
+                                                                <state key="normal" title="Button"/>
+                                                                <buttonConfiguration key="configuration" style="tinted" title="2027" cornerStyle="capsule">
+                                                                    <fontDescription key="titleFontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
+                                                                </buttonConfiguration>
+                                                            </button>
+                                                            <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OY9-jG-m2K">
+                                                                <rect key="frame" x="82" y="0.66666666666662877" width="106" height="36"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="36" id="HpT-yc-IIM"/>
+                                                                    <constraint firstAttribute="width" constant="106" id="wot-nB-Vfj"/>
+                                                                </constraints>
+                                                                <color key="tintColor" name="BG Soft Blue"/>
+                                                                <state key="normal" title="Button"/>
+                                                                <buttonConfiguration key="configuration" style="tinted" title="★ 9.5/10" cornerStyle="capsule">
+                                                                    <fontDescription key="titleFontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
+                                                                </buttonConfiguration>
+                                                            </button>
+                                                            <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2tj-at-ezd">
+                                                                <rect key="frame" x="196" y="0.0" width="125" height="37"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="125" id="UZs-ci-lYq"/>
+                                                                    <constraint firstAttribute="height" constant="37" id="Z8d-8L-Obd"/>
+                                                                </constraints>
+                                                                <color key="tintColor" name="BG Soft Blue"/>
+                                                                <state key="normal" title="Button"/>
+                                                                <buttonConfiguration key="configuration" style="tinted" title="539 pages" cornerStyle="capsule">
+                                                                    <fontDescription key="titleFontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
+                                                                </buttonConfiguration>
+                                                            </button>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Age • Genre" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="f1A-zz-gW0">
+                                                        <rect key="frame" x="119.33333333333334" y="127.66666666666664" width="83.333333333333343" height="19.666666666666671"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="14"/>
+                                                        <color key="textColor" name="Text Black"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="3qK-B5-ec1" userLabel="Other Detail">
+                                                <rect key="frame" x="25" y="554" width="352" height="247"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="MDr-sr-sXE" userLabel="Synopsis">
+                                                        <rect key="frame" x="0.0" y="0.0" width="352" height="53.666666666666664"/>
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="248" translatesAutoresizingMaskIntoConstraints="NO" id="Pdr-XY-YeK">
+                                                                <rect key="frame" x="0.0" y="0.0" width="352" height="32"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Synopsis" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Yj-oG-7Dv">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="72" height="32"/>
+                                                                        <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="16"/>
+                                                                        <color key="textColor" name="Text Black"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="coa-X8-L8f">
+                                                                        <rect key="frame" x="320" y="0.33333333333333215" width="32" height="31.333333333333346"/>
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="width" constant="32" id="Dyi-eX-R2I"/>
+                                                                            <constraint firstAttribute="height" constant="32" id="b27-Nc-xhD"/>
+                                                                        </constraints>
+                                                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                                        <state key="normal" backgroundImage="play.circle" catalog="system"/>
+                                                                        <connections>
+                                                                            <action selector="playButton:" destination="95f-In-rZx" eventType="touchUpInside" id="zAw-bt-m8N"/>
+                                                                        </connections>
+                                                                    </button>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Once upon a time, muha" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8d9-aH-7ca">
+                                                                <rect key="frame" x="0.0" y="34" width="352" height="19.666666666666671"/>
+                                                                <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="14"/>
+                                                                <color key="textColor" name="Text Black"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="wRU-VN-PCf" userLabel="Streaming">
+                                                        <rect key="frame" x="0.0" y="69.666666666666629" width="316" height="56.666666666666657"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Streaming" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tYG-P5-4ap">
+                                                                <rect key="frame" x="0.0" y="0.0" width="84.666666666666671" height="22.666666666666668"/>
+                                                                <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="16"/>
+                                                                <color key="textColor" name="Text Black"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="aRM-P8-FBj">
+                                                                <rect key="frame" x="0.0" y="26.666666666666742" width="316" height="30"/>
+                                                                <subviews>
+                                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Wn5-t5-lYu">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="76" height="30"/>
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="height" constant="30" id="PJE-OT-kml"/>
+                                                                            <constraint firstAttribute="width" constant="76" id="i45-KJ-cxZ"/>
+                                                                        </constraints>
+                                                                    </imageView>
+                                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="1J5-X8-SCG">
+                                                                        <rect key="frame" x="80" y="0.0" width="76" height="30"/>
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="height" constant="30" id="1Tx-wI-WF6"/>
+                                                                            <constraint firstAttribute="width" constant="76" id="hju-cH-E3h"/>
+                                                                        </constraints>
+                                                                    </imageView>
+                                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="cEm-0g-UKn">
+                                                                        <rect key="frame" x="160" y="0.0" width="76" height="30"/>
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="height" constant="30" id="6bU-wJ-UU4"/>
+                                                                            <constraint firstAttribute="width" constant="76" id="eUL-Ff-Zrl"/>
+                                                                        </constraints>
+                                                                    </imageView>
+                                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="o8r-Bd-AyK">
+                                                                        <rect key="frame" x="240" y="0.0" width="76" height="30"/>
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="height" constant="30" id="CLS-J1-MbJ"/>
+                                                                            <constraint firstAttribute="width" constant="76" id="cpj-P0-BpL"/>
+                                                                        </constraints>
+                                                                    </imageView>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="sTt-EV-Ecy" userLabel="Publisher">
+                                                        <rect key="frame" x="0.0" y="142.33333333333337" width="74.333333333333329" height="44.333333333333343"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Publisher" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0dV-h6-r0T">
+                                                                <rect key="frame" x="0.0" y="0.0" width="74.333333333333329" height="22.666666666666668"/>
+                                                                <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="16"/>
+                                                                <color key="textColor" name="Text Black"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="COSCI" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="deS-LQ-lmP">
+                                                                <rect key="frame" x="0.0" y="24.666666666666629" width="44.333333333333336" height="19.666666666666671"/>
+                                                                <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="14"/>
+                                                                <color key="textColor" name="Text Black"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="98" translatesAutoresizingMaskIntoConstraints="NO" id="zDh-YA-ZBU" userLabel="Director &amp; Author">
+                                                        <rect key="frame" x="0.0" y="202.66666666666663" width="318.66666666666669" height="44.333333333333343"/>
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="piP-Hl-ydg" userLabel="Director">
+                                                                <rect key="frame" x="0.0" y="0.0" width="110.33333333333333" height="44.333333333333336"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Director" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rDA-I3-9a7">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="63.666666666666664" height="22.666666666666668"/>
+                                                                        <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="16"/>
+                                                                        <color key="textColor" name="Text Black"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name Surname" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nqm-83-lwR">
+                                                                        <rect key="frame" x="0.0" y="24.666666666666742" width="110.33333333333333" height="19.666666666666671"/>
+                                                                        <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="14"/>
+                                                                        <color key="textColor" name="Text Black"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="ZOD-g3-FFT" userLabel="Author">
+                                                                <rect key="frame" x="208.33333333333334" y="0.0" width="110.33333333333334" height="44.333333333333336"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Author" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gRD-e9-Tob">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="54.333333333333336" height="22.666666666666668"/>
+                                                                        <fontDescription key="fontDescription" name="Poppins-Medium" family="Poppins" pointSize="16"/>
+                                                                        <color key="textColor" name="Text Black"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name Surname" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7Ix-gF-8pK">
+                                                                        <rect key="frame" x="0.0" y="24.666666666666742" width="110.33333333333333" height="19.666666666666671"/>
+                                                                        <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="14"/>
+                                                                        <color key="textColor" name="Text Black"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <color key="backgroundColor" name="BG White"/>
+                                        <constraints>
+                                            <constraint firstItem="3qK-B5-ec1" firstAttribute="leading" secondItem="lmW-R9-GuL" secondAttribute="leading" constant="25" id="3rx-SC-ht6"/>
+                                            <constraint firstAttribute="trailing" secondItem="TIH-8k-U5F" secondAttribute="trailing" constant="40" id="6f2-wX-tsd"/>
+                                            <constraint firstItem="GIt-g4-GgO" firstAttribute="leading" secondItem="lmW-R9-GuL" secondAttribute="leading" id="As4-je-pKb"/>
+                                            <constraint firstItem="GIt-g4-GgO" firstAttribute="top" secondItem="lmW-R9-GuL" secondAttribute="top" id="Nmj-iG-c5I"/>
+                                            <constraint firstItem="S7o-HM-d2R" firstAttribute="centerX" secondItem="lmW-R9-GuL" secondAttribute="centerX" id="Qak-HK-1Iq"/>
+                                            <constraint firstAttribute="trailing" secondItem="GIt-g4-GgO" secondAttribute="trailing" id="TA2-WE-NtZ"/>
+                                            <constraint firstItem="C8y-kX-X8l" firstAttribute="top" secondItem="lmW-R9-GuL" secondAttribute="top" id="VOs-tL-c7G"/>
+                                            <constraint firstItem="TIH-8k-U5F" firstAttribute="leading" secondItem="lmW-R9-GuL" secondAttribute="leading" constant="40" id="XqA-uE-GEZ"/>
+                                            <constraint firstAttribute="bottom" secondItem="3qK-B5-ec1" secondAttribute="bottom" constant="199" id="YqQ-P6-lQ0"/>
+                                            <constraint firstItem="3qK-B5-ec1" firstAttribute="top" secondItem="TIH-8k-U5F" secondAttribute="bottom" constant="13.67" id="Z3X-2Q-mKl"/>
+                                            <constraint firstItem="PJf-k7-3SW" firstAttribute="trailing" secondItem="S7o-HM-d2R" secondAttribute="trailing" constant="-10" id="adN-1n-vr0"/>
+                                            <constraint firstAttribute="trailing" secondItem="3qK-B5-ec1" secondAttribute="trailing" constant="25" id="b8j-Im-bbb"/>
+                                            <constraint firstItem="S7o-HM-d2R" firstAttribute="top" secondItem="lmW-R9-GuL" secondAttribute="top" constant="96" id="hR7-H3-nnl"/>
+                                            <constraint firstItem="3qK-B5-ec1" firstAttribute="leading" secondItem="lmW-R9-GuL" secondAttribute="leading" constant="25" id="hzW-HU-onS"/>
+                                            <constraint firstItem="TIH-8k-U5F" firstAttribute="top" secondItem="S7o-HM-d2R" secondAttribute="bottom" constant="10" id="iSp-ZW-KLM"/>
+                                            <constraint firstAttribute="bottom" secondItem="3qK-B5-ec1" secondAttribute="bottom" constant="199" id="lr9-UJ-PSg"/>
+                                            <constraint firstItem="3qK-B5-ec1" firstAttribute="top" secondItem="TIH-8k-U5F" secondAttribute="bottom" constant="13.67" id="p2F-B9-Yuw"/>
+                                            <constraint firstItem="PJf-k7-3SW" firstAttribute="top" secondItem="S7o-HM-d2R" secondAttribute="top" constant="-2" id="rLD-mL-Rqk"/>
+                                            <constraint firstAttribute="trailing" secondItem="3qK-B5-ec1" secondAttribute="trailing" constant="25" id="tYJ-90-XVx"/>
+                                            <constraint firstAttribute="trailing" secondItem="C8y-kX-X8l" secondAttribute="trailing" id="yZT-JK-4Z0"/>
+                                            <constraint firstItem="C8y-kX-X8l" firstAttribute="leading" secondItem="lmW-R9-GuL" secondAttribute="leading" id="ygH-qq-vNE"/>
+                                        </constraints>
                                     </view>
                                 </subviews>
+                                <color key="backgroundColor" name="BG White"/>
                                 <constraints>
                                     <constraint firstItem="lmW-R9-GuL" firstAttribute="trailing" secondItem="oJ0-V0-2Fe" secondAttribute="trailing" id="KOO-xZ-15b"/>
                                     <constraint firstItem="lmW-R9-GuL" firstAttribute="width" secondItem="2G3-Fg-SRh" secondAttribute="width" id="Nho-N4-Ueo"/>
@@ -626,16 +765,38 @@ The Lion, the Witch and the Wardrobe</string>
                         <viewLayoutGuide key="safeArea" id="yfe-2G-GZA"/>
                         <color key="backgroundColor" name="BG White"/>
                         <constraints>
-                            <constraint firstItem="SGG-ux-S4e" firstAttribute="top" secondItem="hf5-h2-Qzw" secondAttribute="top" constant="373" id="8uG-Gw-cJe"/>
+                            <constraint firstItem="SGG-ux-S4e" firstAttribute="top" secondItem="hf5-h2-Qzw" secondAttribute="top" id="8uG-Gw-cJe"/>
                             <constraint firstItem="yfe-2G-GZA" firstAttribute="trailing" secondItem="SGG-ux-S4e" secondAttribute="trailing" id="YhK-zA-xSi"/>
                             <constraint firstItem="yfe-2G-GZA" firstAttribute="bottom" secondItem="SGG-ux-S4e" secondAttribute="bottom" id="uce-Rd-X0O"/>
                             <constraint firstItem="SGG-ux-S4e" firstAttribute="leading" secondItem="yfe-2G-GZA" secondAttribute="leading" id="wra-5s-GFK"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="ageGenraLabel" destination="f1A-zz-gW0" id="iGN-cx-qFy"/>
+                        <outlet property="authorLabel" destination="7Ix-gF-8pK" id="uUH-US-crt"/>
+                        <outlet property="bgImageView" destination="C8y-kX-X8l" id="gLu-Yl-27X"/>
+                        <outlet property="bookmarkButtonOutlet" destination="PJf-k7-3SW" id="gUz-d9-opA"/>
+                        <outlet property="coverImageView" destination="S7o-HM-d2R" id="AoN-FC-pnn"/>
+                        <outlet property="creatorButtonOutlet" destination="ZV0-Z7-3pw" id="DyC-YI-FjK"/>
+                        <outlet property="directorLabel" destination="nqm-83-lwR" id="AmR-vt-Ysa"/>
+                        <outlet property="directorStackView" destination="piP-Hl-ydg" id="XAu-pt-Esk"/>
+                        <outlet property="durationShow" destination="2tj-at-ezd" id="HtG-Vn-UAY"/>
+                        <outlet property="publisherLabel" destination="deS-LQ-lmP" id="0Ui-uA-gAt"/>
+                        <outlet property="publisherStackView" destination="sTt-EV-Ecy" id="Lch-cb-bpI"/>
+                        <outlet property="ratingShow" destination="OY9-jG-m2K" id="gkn-Hh-AP7"/>
+                        <outlet property="streamingImage1" destination="Wn5-t5-lYu" id="B8i-TP-9WV"/>
+                        <outlet property="streamingImage2" destination="1J5-X8-SCG" id="2zK-zq-J5W"/>
+                        <outlet property="streamingImage3" destination="cEm-0g-UKn" id="be7-Am-IuG"/>
+                        <outlet property="streamingImage4" destination="o8r-Bd-AyK" id="yvK-l2-c9V"/>
+                        <outlet property="streamingStackView" destination="wRU-VN-PCf" id="A6S-go-Xsy"/>
+                        <outlet property="synopsisLabel" destination="8d9-aH-7ca" id="MDw-Ar-KV2"/>
+                        <outlet property="titleLabel" destination="KnS-oW-7fl" id="YGJ-wN-2eG"/>
+                        <outlet property="yearShow" destination="Rnn-xW-pXX" id="BdB-CZ-YXR"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Jwp-mD-KGa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="3316" y="695"/>
+            <point key="canvasLocation" x="3314.9253731343283" y="694.73684210526312"/>
         </scene>
         <!--Media ListTVC-->
         <scene sceneID="fvT-dG-awh">
@@ -948,7 +1109,7 @@ The Lion, the Witch and the Wardrobe</string>
         <!--Navigation Controller-->
         <scene sceneID="RoB-1s-4Mu">
             <objects>
-                <navigationController id="DDk-Wa-jfH" sceneMemberID="viewController">
+                <navigationController storyboardIdentifier="NavVC" id="DDk-Wa-jfH" sceneMemberID="viewController">
                     <navigationItem key="navigationItem" id="ANK-Os-TNz"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="GTa-rh-QuM">
                         <rect key="frame" x="0.0" y="62" width="402" height="54"/>
@@ -1074,8 +1235,5 @@ The Lion, the Witch and the Wardrobe</string>
         <namedColor name="Text Yellow">
             <color red="1" green="0.80000000000000004" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
     </resources>
 </document>

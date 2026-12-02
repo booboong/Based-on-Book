@@ -70,3 +70,13 @@ struct forYouItems {
     let cover: String
     let rating: Double
 }
+
+struct MediaListRow {
+    let id: Int
+    let title: String
+    let year: String
+    let rating: String
+    let hour: String
+    let cover: String
+    let isMovie: Bool
+}

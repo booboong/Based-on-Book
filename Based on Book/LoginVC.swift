@@ -55,10 +55,6 @@ class LoginVC: UIViewController {
                    window.rootViewController = storyboard.instantiateViewController(withIdentifier: "MainVC")
                    window.makeKeyAndVisible()
                }
-//            if let mainVC = storyboard?.instantiateViewController(withIdentifier: "MainVC") {
-//                mainVC.modalPresentationStyle = .fullScreen
-//                present(mainVC, animated: true)
-//            }
         }
 
     private func showAlert(title: String, message: String) {
