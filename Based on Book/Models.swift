@@ -11,6 +11,7 @@ import Foundation
 struct Movies {
     let movieId: Int
     let storyId: Int
+    let serie: String
     let title: String
     let part: Int
     let release: Int
@@ -19,6 +20,7 @@ struct Movies {
     let age: String
     let genre: String
     let synopsis: String
+    let platform: String
     let writer: String
     let director: String
     let directorWiki: String
@@ -30,6 +32,7 @@ struct Movies {
 struct Books {
     let bookId: Int
     let storyId: Int
+    let serie: String
     let title: String
     let volume: Int
     let publish: Int
@@ -38,6 +41,7 @@ struct Books {
     let age: String
     let genre: String
     let synopsis: String
+    let publisher: String
     let writer: String
     let writerWiki: String
     let cover: String

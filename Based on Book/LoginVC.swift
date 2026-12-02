@@ -49,10 +49,16 @@ class LoginVC: UIViewController {
     }
 
     private func goToMainScreen() {
-            if let mainVC = storyboard?.instantiateViewController(withIdentifier: "MainVC") {
-                mainVC.modalPresentationStyle = .fullScreen
-                present(mainVC, animated: true)
-            }
+        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+                  let window = windowScene.windows.first {
+                   let storyboard = UIStoryboard(name: "Main", bundle: nil)
+                   window.rootViewController = storyboard.instantiateViewController(withIdentifier: "MainVC")
+                   window.makeKeyAndVisible()
+               }
+//            if let mainVC = storyboard?.instantiateViewController(withIdentifier: "MainVC") {
+//                mainVC.modalPresentationStyle = .fullScreen
+//                present(mainVC, animated: true)
+//            }
         }
 
     private func showAlert(title: String, message: String) {

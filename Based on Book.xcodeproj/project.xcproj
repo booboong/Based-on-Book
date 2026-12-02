@@ -12,6 +12,7 @@
   },
   "files": [
     { "path": "BoB.sqlite", "target-membership": [ "Based on Book/resources" ] },
+    { "kind": "folder", "path": "Trailer", "target-membership": [ "Based on Book" ] },
     { "kind": "folder", "path": "Font Poppins", "target-membership": [ "Based on Book" ] },
     {
       "kind": "folder",

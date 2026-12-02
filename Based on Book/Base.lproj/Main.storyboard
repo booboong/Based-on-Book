@@ -192,6 +192,9 @@
                                                         <color key="tintColor" name="Button Blue"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" backgroundImage="chevron.forward" catalog="system"/>
+                                                        <connections>
+                                                            <segue destination="7L9-je-tYT" kind="show" id="Wcb-Jg-d9v"/>
+                                                        </connections>
                                                     </button>
                                                 </subviews>
                                             </stackView>
@@ -269,44 +272,43 @@
             </objects>
             <point key="canvasLocation" x="61" y="695"/>
         </scene>
-        <!--View Controller-->
+        <!--Trending-->
         <scene sceneID="b2D-If-Fyl">
             <objects>
-                <viewController id="7L9-je-tYT" sceneMemberID="viewController">
+                <viewController id="7L9-je-tYT" customClass="TrendingVC" customModule="Based_on_Book" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Spk-Sz-e2a">
                         <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Trending" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3kb-dT-YlD">
-                                <rect key="frame" x="292" y="142" width="67" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hoC-Qm-UMI">
-                                <rect key="frame" x="45" y="589" width="122" height="238"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            </imageView>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="vmN-mv-yoY">
-                                <rect key="frame" x="227" y="600" width="122" height="182"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="The Chronicles of Narnia" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="x9S-DS-RXd">
-                                <rect key="frame" x="212" y="799" width="146.33333333333334" height="17"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="12"/>
-                                <color key="textColor" name="Text Black"/>
-                                <nil key="highlightedColor"/>
-                            </label>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="dDd-UE-Q04">
+                                <rect key="frame" x="0.0" y="132" width="402" height="639"/>
+                                <color key="backgroundColor" name="BG White"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="20" minimumInteritemSpacing="14" id="w5B-Jl-SnC">
+                                    <size key="itemSize" width="156" height="210"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="38" minY="0.0" maxX="38" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells/>
+                            </collectionView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="hmO-nu-pfy"/>
                         <color key="backgroundColor" name="BG White"/>
+                        <constraints>
+                            <constraint firstItem="hmO-nu-pfy" firstAttribute="bottom" secondItem="dDd-UE-Q04" secondAttribute="bottom" constant="20" id="G9B-dw-x0g"/>
+                            <constraint firstItem="dDd-UE-Q04" firstAttribute="leading" secondItem="hmO-nu-pfy" secondAttribute="leading" id="Oyr-hm-7cZ"/>
+                            <constraint firstItem="dDd-UE-Q04" firstAttribute="top" secondItem="hmO-nu-pfy" secondAttribute="top" constant="16" id="PXl-Yx-D6e"/>
+                            <constraint firstItem="hmO-nu-pfy" firstAttribute="trailing" secondItem="dDd-UE-Q04" secondAttribute="trailing" id="fDw-Cf-uay"/>
+                        </constraints>
                     </view>
+                    <navigationItem key="navigationItem" title="Trending" id="FYC-xu-W5o"/>
+                    <connections>
+                        <outlet property="trendingCollectionView" destination="dDd-UE-Q04" id="eDw-9f-JNz"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="2Fb-lD-KVL" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="884" y="695"/>
+            <point key="canvasLocation" x="883.5820895522387" y="694.73684210526312"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="OUE-1W-M2P">
@@ -317,7 +319,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="xplore" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qv0-Qd-Nre">
-                                <rect key="frame" x="191" y="332" width="47" height="21"/>
+                                <rect key="frame" x="178" y="427" width="47" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -342,7 +344,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="bookmark" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DWh-ca-3sl">
-                                <rect key="frame" x="178" y="374" width="77" height="21"/>
+                                <rect key="frame" x="163" y="427" width="77" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -367,7 +369,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="wiki" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pgl-sA-I2P">
-                                <rect key="frame" x="194" y="387" width="30" height="21"/>
+                                <rect key="frame" x="186" y="427" width="30" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -391,7 +393,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="สือ" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7AZ-Lj-JJK">
-                                <rect key="frame" x="176" y="308" width="20" height="21"/>
+                                <rect key="frame" x="191" y="427" width="20" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -415,7 +417,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="หนัง" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uKq-QH-LGc">
-                                <rect key="frame" x="153" y="360" width="30" height="21"/>
+                                <rect key="frame" x="186" y="427" width="30" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -459,29 +461,109 @@
             </objects>
             <point key="canvasLocation" x="2507" y="695"/>
         </scene>
-        <!--View Controller-->
+        <!--MediaVC-->
         <scene sceneID="ucR-pv-y0i">
             <objects>
-                <viewController id="MjM-mV-8d5" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="MediaVC" id="MjM-mV-8d5" customClass="MediaVC" customModule="Based_on_Book" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="aOq-qk-J9y">
                         <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="บนหนัง ล่างสือ" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oB2-ze-VcL">
-                                <rect key="frame" x="150" y="408" width="103" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="zvR-rp-DSA">
+                                <rect key="frame" x="0.0" y="62" width="402" height="778"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zCh-zE-g9O" userLabel="Movie">
+                                        <rect key="frame" x="0.0" y="0.0" width="402" height="388.66666666666669"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" alpha="0.40000000000000002" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Dune_1_movie_cov" translatesAutoresizingMaskIntoConstraints="NO" id="U8H-uO-sYd">
+                                                <rect key="frame" x="0.0" y="0.0" width="402" height="388.66666666666669"/>
+                                            </imageView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="4Rv-jm-Jhf">
+                                                <rect key="frame" x="163" y="162.33333333333334" width="76" height="63.666666666666657"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Movie" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pye-CQ-jdv">
+                                                        <rect key="frame" x="0.0" y="0.0" width="76" height="33.666666666666664"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="24"/>
+                                                        <color key="textColor" name="BG White"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="xxx part" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EFN-rj-DyG">
+                                                        <rect key="frame" x="0.0" y="35.666666666666657" width="76" height="28"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="20"/>
+                                                        <color key="textColor" name="BG White"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <color key="backgroundColor" name="Text Black"/>
+                                        <constraints>
+                                            <constraint firstItem="U8H-uO-sYd" firstAttribute="top" secondItem="zCh-zE-g9O" secondAttribute="top" id="5fl-pZ-RyS"/>
+                                            <constraint firstAttribute="bottom" secondItem="U8H-uO-sYd" secondAttribute="bottom" id="8wh-CX-T65"/>
+                                            <constraint firstItem="4Rv-jm-Jhf" firstAttribute="centerY" secondItem="zCh-zE-g9O" secondAttribute="centerY" id="9m4-cV-MUM"/>
+                                            <constraint firstItem="U8H-uO-sYd" firstAttribute="leading" secondItem="zCh-zE-g9O" secondAttribute="leading" id="SwS-A0-TrI"/>
+                                            <constraint firstItem="4Rv-jm-Jhf" firstAttribute="centerX" secondItem="zCh-zE-g9O" secondAttribute="centerX" id="aCt-f5-a5A"/>
+                                            <constraint firstAttribute="trailing" secondItem="U8H-uO-sYd" secondAttribute="trailing" id="ba8-6F-Lm6"/>
+                                        </constraints>
+                                    </view>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="boI-Sr-jDm" userLabel="Book">
+                                        <rect key="frame" x="0.0" y="389.66666666666674" width="402" height="388.33333333333326"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" alpha="0.40000000000000002" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Dune_1_book_cov" translatesAutoresizingMaskIntoConstraints="NO" id="BfA-2g-WtG">
+                                                <rect key="frame" x="0.0" y="0.0" width="402" height="388.33333333333331"/>
+                                            </imageView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="0bo-gB-c6p">
+                                                <rect key="frame" x="146.33333333333334" y="162.33333333333331" width="109.33333333333334" height="63.666666666666657"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Book" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nbq-KY-2vM" userLabel="Book">
+                                                        <rect key="frame" x="0.0" y="0.0" width="109.33333333333333" height="33.666666666666664"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="24"/>
+                                                        <color key="textColor" name="BG White"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="xxx volumn" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cxA-Hw-0bd" userLabel="xxx volumn">
+                                                        <rect key="frame" x="0.0" y="35.666666666666629" width="109.33333333333333" height="28"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="20"/>
+                                                        <color key="textColor" name="BG White"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <color key="backgroundColor" name="Text Black"/>
+                                        <constraints>
+                                            <constraint firstItem="0bo-gB-c6p" firstAttribute="centerX" secondItem="boI-Sr-jDm" secondAttribute="centerX" id="BWr-ZI-Dte"/>
+                                            <constraint firstItem="BfA-2g-WtG" firstAttribute="top" secondItem="boI-Sr-jDm" secondAttribute="top" id="DRW-0q-hON"/>
+                                            <constraint firstAttribute="bottom" secondItem="BfA-2g-WtG" secondAttribute="bottom" id="fjV-jE-whT"/>
+                                            <constraint firstItem="0bo-gB-c6p" firstAttribute="centerY" secondItem="boI-Sr-jDm" secondAttribute="centerY" id="idQ-n0-gOK"/>
+                                            <constraint firstAttribute="trailing" secondItem="BfA-2g-WtG" secondAttribute="trailing" id="kNg-g1-HG5"/>
+                                            <constraint firstItem="BfA-2g-WtG" firstAttribute="leading" secondItem="boI-Sr-jDm" secondAttribute="leading" id="tqo-KD-2ht"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                            </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="bVh-hd-s4v"/>
-                        <color key="backgroundColor" name="BG White"/>
+                        <color key="backgroundColor" name="Text Black"/>
+                        <constraints>
+                            <constraint firstItem="zvR-rp-DSA" firstAttribute="leading" secondItem="bVh-hd-s4v" secondAttribute="leading" id="E3Z-mP-zOg"/>
+                            <constraint firstItem="zvR-rp-DSA" firstAttribute="top" secondItem="bVh-hd-s4v" secondAttribute="top" id="MVH-Fc-u4d"/>
+                            <constraint firstItem="bVh-hd-s4v" firstAttribute="trailing" secondItem="zvR-rp-DSA" secondAttribute="trailing" id="Ny8-Di-uRC"/>
+                            <constraint firstItem="bVh-hd-s4v" firstAttribute="bottom" secondItem="zvR-rp-DSA" secondAttribute="bottom" id="yzS-4i-lNH"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="bookContainerView" destination="boI-Sr-jDm" id="9qb-eI-JBk"/>
+                        <outlet property="bookCountLabel" destination="cxA-Hw-0bd" id="PrQ-1R-rer"/>
+                        <outlet property="bookImageView" destination="BfA-2g-WtG" id="lsm-yU-wO8"/>
+                        <outlet property="movieContainerView" destination="zCh-zE-g9O" id="gCs-q1-zga"/>
+                        <outlet property="movieCountLabel" destination="EFN-rj-DyG" id="9B1-su-yUi"/>
+                        <outlet property="movieImageView" destination="U8H-uO-sYd" id="uc3-Qc-VeX"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="rQ5-4t-0zU" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1701" y="695"/>
+            <point key="canvasLocation" x="1700" y="694.73684210526312"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="GDl-hI-QAF">
@@ -492,7 +574,25 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="table view หลังเสิร์ชหน้าหลัก" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KBS-Fa-rzV">
-                                <rect key="frame" x="98" y="463" width="206" height="21"/>
+                                <rect key="frame" x="98" y="427" width="206" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="vmN-mv-yoY">
+                                <rect key="frame" x="140" y="160" width="122" height="182"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Title" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="x9S-DS-RXd">
+                                <rect key="frame" x="186" y="359" width="25" height="17"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="12"/>
+                                <color key="textColor" name="Text Black"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="also log out" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MOT-cO-fKX">
+                                <rect key="frame" x="98" y="516" width="88" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -697,6 +797,8 @@
         </scene>
     </scenes>
     <resources>
+        <image name="Dune_1_book_cov" width="600" height="896"/>
+        <image name="Dune_1_movie_cov" width="600" height="896"/>
         <image name="Happi BoB" width="1024" height="1024"/>
         <image name="arrow.forward.circle" catalog="system" width="128" height="128"/>
         <image name="bookmark.fill" catalog="system" width="107" height="128"/>
