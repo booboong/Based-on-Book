@@ -12,17 +12,17 @@ class DatabaseManager {
     static let shared = DatabaseManager()
     private var db: OpaquePointer?
     private let dbName = "BoB.sqlite"
-
+    
     private init() {
         openDatabase()
     }
-
+    
     private func openDatabase() {
         let fm = FileManager.default
         guard let docURL = fm.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
         let targetURL = docURL.appendingPathComponent(dbName)
         print("DB path:", targetURL.path)
-
+        
         if !fm.fileExists(atPath: targetURL.path) {
             let parts = dbName.components(separatedBy: ".")
             if parts.count == 2,
@@ -30,53 +30,53 @@ class DatabaseManager {
                 try? fm.copyItem(atPath: bundlePath, toPath: targetURL.path)
             }
         }
-
+        
         if sqlite3_open(targetURL.path, &db) != SQLITE_OK {
             print("เปิดฐานข้อมูลไม่สำเร็จ")
         }
     }
-
+    
     private func readText(_ stmt: OpaquePointer?, _ col: Int32) -> String {
         if let cStr = sqlite3_column_text(stmt, col) {
             return String(cString: cStr)
         }
         return ""
     }
-
+    
     // สมัครสมาชิก (ปริ้นต์ยืนยันผล + จำนวนแถวในตาราง Users)
-        func signUp(username: String, password: String) -> Bool {
-            let sql = "INSERT INTO Users (username, password) VALUES (?, ?);"
-            var stmt: OpaquePointer?
-            var ok = false
-            if sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK {
-                sqlite3_bind_text(stmt, 1, (username as NSString).utf8String, -1, nil)
-                sqlite3_bind_text(stmt, 2, (password as NSString).utf8String, -1, nil)
-                if sqlite3_step(stmt) == SQLITE_DONE {
-                    ok = true
-                    print("SignUp OK -> username:", username, "| total users:", countUsers())
-                } else {
-                    print("SignUp step error:", String(cString: sqlite3_errmsg(db)))
-                }
+    func signUp(username: String, password: String) -> Bool {
+        let sql = "INSERT INTO Users (username, password) VALUES (?, ?);"
+        var stmt: OpaquePointer?
+        var ok = false
+        if sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK {
+            sqlite3_bind_text(stmt, 1, (username as NSString).utf8String, -1, nil)
+            sqlite3_bind_text(stmt, 2, (password as NSString).utf8String, -1, nil)
+            if sqlite3_step(stmt) == SQLITE_DONE {
+                ok = true
+                print("SignUp OK -> username:", username, "| total users:", countUsers())
             } else {
-                print("SignUp prepare error:", String(cString: sqlite3_errmsg(db)))
+                print("SignUp step error:", String(cString: sqlite3_errmsg(db)))
             }
-            sqlite3_finalize(stmt)
-            return ok
+        } else {
+            print("SignUp prepare error:", String(cString: sqlite3_errmsg(db)))
         }
-
-        private func countUsers() -> Int {
-            var stmt: OpaquePointer?
-            var total = 0
-            if sqlite3_prepare_v2(db, "SELECT COUNT(*) FROM Users;", -1, &stmt, nil) == SQLITE_OK {
-                if sqlite3_step(stmt) == SQLITE_ROW {
-                    total = Int(sqlite3_column_int(stmt, 0))
-                }
+        sqlite3_finalize(stmt)
+        return ok
+    }
+    
+    private func countUsers() -> Int {
+        var stmt: OpaquePointer?
+        var total = 0
+        if sqlite3_prepare_v2(db, "SELECT COUNT(*) FROM Users;", -1, &stmt, nil) == SQLITE_OK {
+            if sqlite3_step(stmt) == SQLITE_ROW {
+                total = Int(sqlite3_column_int(stmt, 0))
             }
-            sqlite3_finalize(stmt)
-            return total
         }
-
-
+        sqlite3_finalize(stmt)
+        return total
+    }
+    
+    
     // ล็อกอิน (คืนค่า userId ถ้าผ่าน)
     func login(username: String, password: String) -> Int? {
         let sql = "SELECT user_id FROM Users WHERE username = ? AND password = ?;"
@@ -92,7 +92,7 @@ class DatabaseManager {
         sqlite3_finalize(stmt)
         return userId
     }
-
+    
     // ลบบัญชี + ลบ Fav ของ user นั้นด้วย
     func deleteAccount(userId: Int) -> Bool {
         var stmt: OpaquePointer?
@@ -101,7 +101,7 @@ class DatabaseManager {
             sqlite3_step(stmt)
         }
         sqlite3_finalize(stmt)
-
+        
         var ok = false
         if sqlite3_prepare_v2(db, "DELETE FROM Users WHERE user_id = ?;", -1, &stmt, nil) == SQLITE_OK {
             sqlite3_bind_int(stmt, 1, Int32(userId))
@@ -110,7 +110,7 @@ class DatabaseManager {
         sqlite3_finalize(stmt)
         return ok
     }
-
+    
     // ดึงหนังเทรนดิ้ง (เรียงตามจำนวนคนกด Fav)
     func getTrendingMovies() -> [Movies] {
         let sql = """
@@ -150,7 +150,7 @@ class DatabaseManager {
         sqlite3_finalize(stmt)
         return list
     }
-
+    
     // ดึงหนังสือเทรนดิ้ง (เรียงตามจำนวนคนกด Fav)
     func getTrendingBooks() -> [Books] {
         let sql = """
@@ -187,7 +187,7 @@ class DatabaseManager {
         sqlite3_finalize(stmt)
         return list
     }
-
+    
     // เช็กว่ากด Fav หรือยัง
     func isFavorite(userId: Int, itemId: Int, type: String) -> Bool {
         let sql = "SELECT 1 FROM Favorites WHERE user_id = ? AND item_id = ? AND type = ?;"
@@ -202,7 +202,7 @@ class DatabaseManager {
         sqlite3_finalize(stmt)
         return exists
     }
-
+    
     // กดสลับ Fav (คืนค่า true = เซฟแล้ว, false = ยกเลิกแล้ว)
     @discardableResult
     func toggleFavorite(userId: Int, itemId: Int, type: String) -> Bool {
@@ -233,7 +233,7 @@ class DatabaseManager {
         let sql = "SELECT user_id, username, password FROM Users WHERE user_id = ? LIMIT 1;"
         var stmt: OpaquePointer?
         var user: Users?
-
+        
         if sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK {
             sqlite3_bind_int(stmt, 1, Int32(userId))
             if sqlite3_step(stmt) == SQLITE_ROW {
@@ -247,7 +247,7 @@ class DatabaseManager {
         sqlite3_finalize(stmt)
         return user
     }
-
+    
     func getTrending(limit: Int = 6) -> [Movies] {
         let sql = """
         WITH StoryScores AS (
@@ -275,7 +275,7 @@ class DatabaseManager {
         """
         var stmt: OpaquePointer?
         var list: [Movies] = []
-
+        
         if sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK {
             sqlite3_bind_int(stmt, 1, Int32(limit))
             while sqlite3_step(stmt) == SQLITE_ROW {
@@ -303,8 +303,8 @@ class DatabaseManager {
         sqlite3_finalize(stmt)
         return list
     }
-
-    func getForYou(userId: Int, limit: Int = 4) -> [Movies] {
+    
+    func getForYou(userId: Int, limit: Int = 6) -> [forYouItems] {
         let topGenreSql = """
         SELECT genre, COUNT(*) AS cnt
         FROM (
@@ -316,7 +316,7 @@ class DatabaseManager {
         """
         var genreStmt: OpaquePointer?
         var favoriteGenre: String?
-
+        
         if sqlite3_prepare_v2(db, topGenreSql, -1, &genreStmt, nil) == SQLITE_OK {
             sqlite3_bind_int(genreStmt, 1, Int32(userId))
             sqlite3_bind_int(genreStmt, 2, Int32(userId))
@@ -325,65 +325,70 @@ class DatabaseManager {
             }
         }
         sqlite3_finalize(genreStmt)
-
-        let hasGenre = (favoriteGenre != nil && !favoriteGenre!.isEmpty)
-        let sql = hasGenre ? """
-        SELECT m.movie_id, m.story_id, m.serie, m.title, m.part, m.release, m.rating,
-               m.hour, m.age, m.genre, m.synopsis, m.platform, m.writer, m.director,
-               m.director_wiki, m.cover, m.video
-        FROM Movies m
-        WHERE m.part = 1 AND m.genre LIKE ?
-          AND m.story_id NOT IN (
-              SELECT m2.story_id FROM Favorites f JOIN Movies m2 ON f.item_id = m2.movie_id WHERE f.user_id = ? AND f.type = 'movie'
-              UNION
-              SELECT b2.story_id FROM Favorites f JOIN Books b2 ON f.item_id = b2.book_id WHERE f.user_id = ? AND f.type = 'book'
-          )
-        ORDER BY m.rating DESC LIMIT ?;
-        """ : """
-        SELECT m.movie_id, m.story_id, m.serie, m.title, m.part, m.release, m.rating,
-               m.hour, m.age, m.genre, m.synopsis, m.platform, m.writer, m.director,
-               m.director_wiki, m.cover, m.video
-        FROM Movies m WHERE m.part = 1 ORDER BY m.rating DESC LIMIT ?;
-        """
-
-        var stmt: OpaquePointer?
-        var list: [Movies] = []
-
-        if sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK {
-            if hasGenre, let genre = favoriteGenre {
-                let primary = genre.components(separatedBy: ",").first?.trimmingCharacters(in: .whitespaces) ?? genre
-                let pattern = "%\(primary)%"
-                sqlite3_bind_text(stmt, 1, (pattern as NSString).utf8String, -1, nil)
-                sqlite3_bind_int(stmt, 2, Int32(userId))
-                sqlite3_bind_int(stmt, 3, Int32(userId))
-                sqlite3_bind_int(stmt, 4, Int32(limit))
-            } else {
-                sqlite3_bind_int(stmt, 1, Int32(limit))
+        
+        func fetchItems(sql: String, bind: (OpaquePointer?) -> Void) -> [forYouItems] {
+            var stmt: OpaquePointer?
+            var rows: [forYouItems] = []
+            if sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK {
+                bind(stmt)
+                while sqlite3_step(stmt) == SQLITE_ROW {
+                    rows.append(forYouItems(
+                        itemId: Int(sqlite3_column_int(stmt, 0)),
+                        storyId: Int(sqlite3_column_int(stmt, 1)),
+                        type: readText(stmt, 2),
+                        title: readText(stmt, 3),
+                        cover: readText(stmt, 4),
+                        rating: sqlite3_column_double(stmt, 5)
+                    ))
+                }
             }
-
-            while sqlite3_step(stmt) == SQLITE_ROW {
-                list.append(Movies(
-                    movieId: Int(sqlite3_column_int(stmt, 0)),
-                    storyId: Int(sqlite3_column_int(stmt, 1)),
-                    serie: readText(stmt, 2),
-                    title: readText(stmt, 3),
-                    part: Int(sqlite3_column_int(stmt, 4)),
-                    release: Int(sqlite3_column_int(stmt, 5)),
-                    rating: sqlite3_column_double(stmt, 6),
-                    hour: readText(stmt, 7),
-                    age: readText(stmt, 8),
-                    genre: readText(stmt, 9),
-                    synopsis: readText(stmt, 10),
-                    platform: readText(stmt, 11),
-                    writer: readText(stmt, 12),
-                    director: readText(stmt, 13),
-                    directorWiki: readText(stmt, 14),
-                    cover: readText(stmt, 15),
-                    video: readText(stmt, 16)
-                ))
+            sqlite3_finalize(stmt)
+            return rows
+        }
+        
+        if let genre = favoriteGenre, !genre.isEmpty {
+            let keywords = genre
+                .components(separatedBy: CharacterSet(charactersIn: " ,"))
+                .map { $0.trimmingCharacters(in: .whitespaces) }
+                .filter { !$0.isEmpty }
+            
+            if let firstWord = keywords.first {
+                let pattern = "%\(firstWord)%"
+                let sql = """
+                SELECT item_id, story_id, type, title, cover, rating
+                FROM (
+                    SELECT movie_id AS item_id, story_id, 'movie' AS type, title, cover, rating
+                    FROM Movies
+                    WHERE genre LIKE ?
+                    UNION ALL
+                    SELECT book_id AS item_id, story_id, 'book' AS type, title, cover, rating
+                    FROM Books
+                    WHERE genre LIKE ?
+                )
+                ORDER BY rating DESC
+                LIMIT ?;
+                """
+                let matched = fetchItems(sql: sql) { stmt in
+                    sqlite3_bind_text(stmt, 1, (pattern as NSString).utf8String, -1, nil)
+                    sqlite3_bind_text(stmt, 2, (pattern as NSString).utf8String, -1, nil)
+                    sqlite3_bind_int(stmt, 3, Int32(limit))
+                }
+                if !matched.isEmpty { return matched }
             }
         }
-        sqlite3_finalize(stmt)
-        return list
+        
+        let fallbackSql = """
+        SELECT item_id, story_id, type, title, cover, rating
+        FROM (
+            SELECT movie_id AS item_id, story_id, 'movie' AS type, title, cover, rating FROM Movies
+            UNION ALL
+            SELECT book_id AS item_id, story_id, 'book' AS type, title, cover, rating FROM Books
+        )
+        ORDER BY rating DESC
+        LIMIT ?;
+        """
+        return fetchItems(sql: fallbackSql) { stmt in
+            sqlite3_bind_int(stmt, 1, Int32(limit))
+        }
     }
 }

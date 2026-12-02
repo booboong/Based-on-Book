@@ -60,3 +60,13 @@ struct Favorites {
     let itemId: Int
     let type: String // เก็บค่า "movie" หรือ "book"
 }
+
+// 5. for you
+struct forYouItems {
+    let itemId: Int
+    let storyId: Int
+    let type: String   // "movie" หรือ "book"
+    let title: String
+    let cover: String
+    let rating: Double
+}

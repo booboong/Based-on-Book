@@ -14,7 +14,7 @@ class HomeVC: UIViewController, UICollectionViewDataSource, UICollectionViewDele
     @IBOutlet weak var forYouCollectionView: UICollectionView!
     
     var trendingItems: [Movies] = []
-    var forYouItems: [Movies] = []
+    var forYouItems: [forYouItems] = []
     
     // ซ่อนแถบ nav เฉพาะหน้า Home
     override func viewWillAppear(_ animated: Bool) {
@@ -72,32 +72,57 @@ class HomeVC: UIViewController, UICollectionViewDataSource, UICollectionViewDele
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cardcell", for: indexPath) as! CardCollectionVCell
-        let item = (collectionView == trendingCollectionView) ? trendingItems[indexPath.item] : forYouItems[indexPath.item]
-        
-        cell.titleLabel.text = item.title
-        
-        if let coverImage = UIImage(named: item.cover) {
-            cell.coverImageView.image = coverImage
-            cell.coverImageView.contentMode = .scaleAspectFill
-        } else {
-            cell.coverImageView.image = UIImage(systemName: "book.closed.fill")
-            cell.coverImageView.backgroundColor = .systemGray5
-            cell.coverImageView.contentMode = .scaleAspectFit
-        }
-        
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cardcell", for: indexPath) as! CardCollectionVCell
+
+            let titleText: String
+            let coverName: String
+
+            if collectionView == trendingCollectionView {
+                let item = trendingItems[indexPath.item]
+                titleText = item.title
+                coverName = item.cover
+            } else {
+                let item = forYouItems[indexPath.item]
+                titleText = item.title
+                coverName = item.cover
+            }
+
+            cell.titleLabel.text = titleText
+
+            if let coverImage = UIImage(named: coverName) {
+                cell.coverImageView.image = coverImage
+                cell.coverImageView.contentMode = .scaleAspectFill
+            } else {
+                cell.coverImageView.image = UIImage(systemName: "book.closed.fill")
+                cell.coverImageView.backgroundColor = .systemGray5
+                cell.coverImageView.contentMode = .scaleAspectFit
+            }
+
         return cell
     }
     
     // ทำงานเมื่อผู้ใช้กดเลือกการ์ดใบใดใบหนึ่ง
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        let selectedStory = (collectionView == trendingCollectionView) ? trendingItems[indexPath.item] : forYouItems[indexPath.item]
-        // ❇️ เช็ค log
-        print("Selected storyId: \(selectedStory.storyId) - \(selectedStory.title)")
-        
-        // เพิ่มโค้ดเปิดหน้า MediaVC และส่ง selectedStory ข้ามไป
-        if let mediaVC = storyboard?.instantiateViewController(withIdentifier: "MediaVC") as? MediaVC {
-            mediaVC.selectedStory = selectedStory
+        let storyId: Int
+        let storyTitle: String
+
+        if collectionView == trendingCollectionView {
+            let item = trendingItems[indexPath.item]
+            storyId = item.storyId
+            storyTitle = item.title
+        } else {
+            let item = forYouItems[indexPath.item]
+            storyId = item.storyId
+            storyTitle = item.title
+    }
+
+    // ❇️ เช็ค log
+    print("Selected storyId: \(storyId) - \(storyTitle)")
+
+    // เปิดหน้า MediaVC และส่ง storyId กับ title ข้ามไป
+    if let mediaVC = storyboard?.instantiateViewController(withIdentifier: "MediaVC") as? MediaVC {
+            mediaVC.selectedStoryId = storyId
+            mediaVC.selectedStoryTitle = storyTitle
             navigationController?.pushViewController(mediaVC, animated: true)
         }
     }
