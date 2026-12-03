@@ -71,6 +71,7 @@ struct forYouItems {
     let rating: Double
 }
 
+// 6. Media List
 struct MediaListRow {
     let id: Int
     let title: String
@@ -79,4 +80,59 @@ struct MediaListRow {
     let hour: String
     let cover: String
     let isMovie: Bool
+}
+
+// 7. Detail Movie
+struct MovieDetailData {
+    let movieId: Int
+    let storyId: Int
+    let serie: String
+    let title: String
+    let release: Int
+    let rating: Double
+    let hour: String
+    let age: String
+    let genre: String
+    let synopsis: String
+    let platform: String
+    let writer: String
+    let director: String
+    let directorWiki: String
+    let cover: String
+    let video: String
+}
+
+// 8. Detail Book
+struct BookDetailData {
+    let bookId: Int
+    let storyId: Int
+    let serie: String
+    let title: String
+    let publish: Int
+    let rating: Double
+    let page: String
+    let age: String
+    let genre: String
+    let synopsis: String
+    let publisher: String
+    let writer: String
+    let writerWiki: String
+    let cover: String
+}
+// 9. Explore
+struct ExploreItemData {
+    let id: Int           // movie_id หรือ book_id
+    let storyId: Int      // story_id สำหรับส่งไปหน้า MediaListTVC
+    let title: String     // ชื่อเรื่อง (โหมด All ใช้ serie / โหมดแยกใช้ title)
+    let cover: String     // ชื่อไฟล์รูปปกใน Assets
+    let isMovie: Bool     // true = Movie, false = Book
+}
+
+// 10. Bookmark Item
+struct BookmarkItemData {
+    let itemId: Int
+    let storyId: Int
+    let title: String
+    let cover: String
+    let isMovie: Bool // true = "movie", false = "book"
 }
