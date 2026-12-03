@@ -21,9 +21,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if savedUserId > 0 {
             window.rootViewController = storyboard.instantiateViewController(withIdentifier: "MainVC")
         } else {
-            window.rootViewController = storyboard.instantiateViewController(withIdentifier: "LoginVC")
+            let loginVC = storyboard.instantiateViewController(withIdentifier: "LoginVC")
+            // ครอบ UINavigationController เสมอ เพื่อให้กด "Don't have an account ?" แล้ว push ไปหน้า SignupVC ได้
+            window.rootViewController = UINavigationController(rootViewController: loginVC)
         }
-
         self.window = window
         window.makeKeyAndVisible()
     }

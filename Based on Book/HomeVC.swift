@@ -19,6 +19,7 @@ class HomeVC: UIViewController, UICollectionViewDataSource, UICollectionViewDele
     // ซ่อนแถบ nav เฉพาะหน้า Home
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: animated)
         setupGreeting()
         loadHomeData()
     }

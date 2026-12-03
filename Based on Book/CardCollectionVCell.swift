@@ -16,5 +16,4 @@ class CardCollectionVCell: UICollectionViewCell {
         super.awakeFromNib()
         // Initialization code
     }
-
 }
